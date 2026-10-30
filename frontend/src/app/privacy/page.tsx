@@ -5,6 +5,7 @@ import type { Metadata } from "next";
 export const metadata: Metadata = {
   title: "Privacy Policy",
   description: "How SMAT Concept collects, uses, and protects your personal information.",
+  alternates: { canonical: "/privacy/" },
 };
 
 function Section({ title, children }: { title: string; children: React.ReactNode }) {
@@ -21,7 +22,7 @@ export default function PrivacyPage() {
     <div className="min-h-screen bg-[#080B16]">
       <TechHeader />
 
-      <main className="max-w-3xl mx-auto px-6 pt-32 pb-24">
+      <main id="main" className="max-w-3xl mx-auto px-6 pt-32 pb-24">
         <div className="mb-12">
           <div className="section-badge mb-6">Legal</div>
           <h1 className="font-display text-4xl font-black text-white mb-3">Privacy Policy</h1>

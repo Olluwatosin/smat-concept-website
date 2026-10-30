@@ -16,10 +16,12 @@ const securityHeaders = [
     value: [
       "default-src 'self'",
       // Next.js requires inline/eval for its runtime and hydration.
-      "script-src 'self' 'unsafe-inline' 'unsafe-eval'",
+      // plausible.io serves the analytics script; it is cookie-free.
+      "script-src 'self' 'unsafe-inline' 'unsafe-eval' https://plausible.io",
       "style-src 'self' 'unsafe-inline'",
       "img-src 'self' data:",
-      "connect-src 'self' https://api.web3forms.com",
+      // Plausible posts events to /api/event on the same host it loads from.
+      "connect-src 'self' https://api.web3forms.com https://plausible.io",
       "font-src 'self'",
       "frame-ancestors 'none'",
       "base-uri 'self'",

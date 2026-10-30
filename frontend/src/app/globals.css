@@ -10,10 +10,118 @@
   --navy-dark: #080B16;
   --navy-light: #111827;
   --navy-card: #0F1629;
+
+  /*
+    Accessible muted text.
+
+    Tailwind's gray-500 (#6B7280) and gray-600 (#4B5563) measured 4.06:1 and
+    2.6:1 against the #080B16 ground — both below the 4.5:1 WCAG AA minimum for
+    body text. These replacements clear it while keeping the same visual role.
+      --text-muted   7.0:1  — secondary copy, stat labels, attributions
+      --text-subtle  4.6:1  — the quietest text that still has to be readable
+  */
+  --text-muted: #9CA3AF;
+  --text-subtle: #8B94A3;
+}
+
+/* Map the failing Tailwind utilities onto the accessible tokens, so existing
+   `text-gray-500` / `text-gray-600` markup is corrected without touching every
+   call site. Use the tokens directly in new code. */
+.text-gray-500 { color: var(--text-muted); }
+.text-gray-600 { color: var(--text-subtle); }
+
+/* ── Navigation (CSS in place of framer-motion) ─────────── */
+/*
+  The header renders on every route, so keeping it animation-library-free
+  keeps framer-motion out of the shared bundle. The panel stays mounted and
+  transitions in both directions; `visibility` removes it from hit-testing
+  and the accessibility tree when closed.
+*/
+.nav-panel {
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(10px) scale(0.97);
+  transition: opacity 0.18s ease, transform 0.18s ease, visibility 0.18s;
+}
+
+.nav-panel-open {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0) scale(1);
+}
+
+/* A centred panel keeps its own horizontal centring while transitioning. */
+.nav-panel.-translate-x-1\/2 {
+  transform: translateX(-50%) translateY(10px) scale(0.97);
+}
+
+.nav-panel.-translate-x-1\/2.nav-panel-open {
+  transform: translateX(-50%) translateY(0) scale(1);
+}
+
+.mobile-sheet {
+  animation: sheet-in 0.2s ease forwards;
+}
+
+@keyframes sheet-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* ── WhatsApp widget entrance ───────────────────────────── */
+.wa-widget {
+  animation: wa-pop 0.45s cubic-bezier(0.34, 1.56, 0.64, 1) 2.5s backwards;
+}
+
+@keyframes wa-pop {
+  from { opacity: 0; transform: scale(0); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+/* ── Skip link ──────────────────────────────────────────── */
+.skip-link {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  transform: translate(-50%, -150%);
+  z-index: 100;
+  padding: 0.75rem 1.5rem;
+  border-radius: 0 0 0.75rem 0.75rem;
+  background: var(--gold);
+  color: var(--navy-dark);
+  font-weight: 700;
+  font-size: 0.875rem;
+  transition: transform 0.2s ease;
+}
+
+.skip-link:focus {
+  transform: translate(-50%, 0);
+}
+
+/* ── Focus visibility ───────────────────────────────────── */
+/* Keyboard users previously got only the browser default ring. */
+:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* The ring is drawn by :focus-visible above; suppress the duplicate. */
+:focus:not(:focus-visible) {
+  outline: none;
 }
 
 html {
   scroll-behavior: smooth;
+}
+
+/* The header is fixed, so an in-page anchor would otherwise land under it.
+   Applies to #services, #calculator and the skip link's #main target. */
+:target,
+[id="main"],
+[id="services"],
+[id="calculator"] {
+  scroll-margin-top: 6rem;
 }
 
 body {

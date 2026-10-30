@@ -33,3 +33,25 @@ jobs:
           cd frontend
           npm run build
           npm run lint
+
+      - name: Install Playwright browsers
+        run: |
+          cd frontend
+          npx playwright install --with-deps chromium
+
+      # Smoke, SEO and accessibility suite — guards the defects found in the
+      # October 2026 audit (canonicals, crawlable article text, keyboard
+      # navigation, WCAG AA) against regression.
+      - name: End-to-end and accessibility tests
+        run: |
+          cd frontend
+          npm test
+
+      - name: Upload test report on failure
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-report
+          path: frontend/playwright-report/
+          retention-days: 7
+

@@ -2,24 +2,22 @@
 
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
+import Link from "next/link";
 import { Calculator, Zap, ArrowRight } from "lucide-react";
-
-const services = {
-  "task-management":         { name: "Task Management",          base: 150000 },
-  "web-development":         { name: "Web Development",           base: 200000 },
-  "smart-farming":           { name: "Smart Farming",             base: 300000 },
-  "home-automation":         { name: "Home Automation",           base: 250000 },
-  "document-digitalization": { name: "Document Digitalization",   base: 100000 },
-  "networking":              { name: "Networking & Security",      base: 200000 },
-  "iot":                     { name: "IoT Solutions",             base: 350000 },
-  "energy":                  { name: "Energy Solutions",          base: 180000 },
-};
+import { SERVICES, getService } from "@/lib/services";
+import { track } from "@/lib/analytics";
 
 const sizeMultipliers = {
-  small:    { label: "Small (1–10 users)",  value: 1 },
+  small:    { label: "Small (1–10 users)",   value: 1 },
   medium:   { label: "Medium (11–50 users)", value: 3 },
   large:    { label: "Large (50+ users)",    value: 6 },
 };
+
+/* A single figure anchors badly — a buyer reads it as a quote. The output is a
+   range: the multiplier is the floor, +60% the realistic ceiling. */
+const RANGE_CEILING = 1.6;
+
+const naira = (n: number) => `₦${Math.round(n).toLocaleString("en-NG")}`;
 
 const inputClass =
   "w-full px-4 py-3 rounded-xl text-white outline-none transition-all duration-200 text-sm " +
@@ -32,10 +30,13 @@ export default function ServiceCalculator() {
   const [estimate, setEstimate] = useState(0);
 
   const calculateEstimate = () => {
-    if (!selectedService) return;
-    const base = services[selectedService as keyof typeof services].base;
-    const multiplier = sizeMultipliers[projectSize as keyof typeof sizeMultipliers].value;
-    setEstimate(base * multiplier);
+    const service = getService(selectedService);
+    if (!service) return;
+    const multiplier =
+      sizeMultipliers[projectSize as keyof typeof sizeMultipliers].value;
+    const low = service.basePrice * multiplier;
+    setEstimate(low);
+    track("Quote Estimated", { service: service.name, scale: projectSize });
   };
 
   return (
@@ -56,7 +57,7 @@ export default function ServiceCalculator() {
             Instant Estimate
           </div>
           <h2 className="text-4xl font-black text-white mb-3">
-            How Much Will Your<br />
+            How Much Will Your{" "}<br />
             <span className="text-gold-gradient">Project Cost?</span>
           </h2>
           <p className="text-gray-400 text-base">
@@ -73,25 +74,31 @@ export default function ServiceCalculator() {
         >
           <div className="grid md:grid-cols-2 gap-5 mb-6">
             <div>
-              <label className="block text-sm font-medium text-gray-300 mb-2">
+              <label htmlFor="calc-service" className="block text-sm font-medium text-gray-300 mb-2">
                 Service <span style={{ color: "#D4AF37" }}>*</span>
               </label>
               <select
+                id="calc-service"
                 value={selectedService}
                 onChange={(e) => { setSelectedService(e.target.value); setEstimate(0); }}
                 className={inputClass}
                 style={{ colorScheme: "dark" }}
               >
                 <option value="" className="bg-[#0F1629]">Choose a service…</option>
-                {Object.entries(services).map(([key, s]) => (
-                  <option key={key} value={key} className="bg-[#0F1629]">{s.name}</option>
+                {SERVICES.map((svc) => (
+                  <option key={svc.slug} value={svc.slug} className="bg-[#0F1629]">
+                    {svc.name}
+                  </option>
                 ))}
               </select>
             </div>
 
             <div>
-              <label className="block text-sm font-medium text-gray-300 mb-2">Project Scale</label>
+              <label htmlFor="calc-scale" className="block text-sm font-medium text-gray-300 mb-2">
+                Project Scale
+              </label>
               <select
+                id="calc-scale"
                 value={projectSize}
                 onChange={(e) => { setProjectSize(e.target.value); setEstimate(0); }}
                 className={inputClass}
@@ -124,19 +131,22 @@ export default function ServiceCalculator() {
                 className="rounded-2xl p-6 text-center"
                 style={{ background: "rgba(212,175,55,0.06)", border: "1px solid rgba(212,175,55,0.25)" }}
               >
-                <p className="text-xs uppercase tracking-widest text-gray-500 mb-2">Estimated starting from</p>
-                <div className="text-4xl font-black text-gold-gradient mb-1">
-                  ₦{estimate.toLocaleString()}
+                <p className="text-xs uppercase tracking-widest text-gray-500 mb-2">
+                  Typical range for this scope
+                </p>
+                <div className="text-3xl sm:text-4xl font-black text-gold-gradient mb-1">
+                  {naira(estimate)} – {naira(estimate * RANGE_CEILING)}
                 </div>
                 <p className="text-gray-500 text-xs mb-5">
-                  Final price varies based on specific requirements & scope
+                  A planning figure, not a quote. The exact price depends on
+                  integrations, site conditions and how much already exists.
                 </p>
-                <a
-                  href="/contact"
+                <Link
+                  href="/contact/"
                   className="btn-gold-outline inline-flex items-center gap-2 px-6 py-2.5 rounded-xl font-semibold text-sm"
                 >
-                  Get an Exact Quote <ArrowRight className="w-4 h-4" />
-                </a>
+                  Get an exact quote <ArrowRight className="w-4 h-4" aria-hidden="true" />
+                </Link>
               </motion.div>
             )}
           </AnimatePresence>
