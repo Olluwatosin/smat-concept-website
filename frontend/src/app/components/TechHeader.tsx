@@ -3,7 +3,6 @@
 import { useState, useEffect, useRef, useCallback } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { motion, AnimatePresence, useScroll, useSpring } from "framer-motion";
 import {
   Menu, X, ChevronDown, ArrowRight, Phone, Mail,
   Users, BookOpen, DollarSign, Star, Heart, Briefcase, LayoutGrid,
@@ -93,26 +92,23 @@ function NavDropdown({
         />
       </button>
 
-      <AnimatePresence>
-        {open && (
-          <motion.div
-            id={panelId}
-            initial={{ opacity: 0, y: 10, scale: 0.97 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: 10, scale: 0.97 }}
-            transition={{ duration: 0.18 }}
-            className={`absolute top-full mt-3 ${width} rounded-2xl overflow-hidden`}
-            style={{
-              background: "rgba(8,11,22,0.97)",
-              backdropFilter: "blur(24px)",
-              border: "1px solid rgba(212,175,55,0.2)",
-              boxShadow: "0 20px 60px rgba(0,0,0,0.7), 0 0 40px rgba(212,175,55,0.08)",
-            }}
-          >
-            {children}
-          </motion.div>
-        )}
-      </AnimatePresence>
+      {/* Always mounted so the panel can transition both ways in CSS;
+          `inert` + visibility keep it out of the tab order when closed. */}
+      <div
+        id={panelId}
+        inert={!open}
+        className={`nav-panel absolute top-full mt-3 ${width} rounded-2xl overflow-hidden ${
+          open ? "nav-panel-open" : ""
+        }`}
+        style={{
+          background: "rgba(8,11,22,0.97)",
+          backdropFilter: "blur(24px)",
+          border: "1px solid rgba(212,175,55,0.2)",
+          boxShadow: "0 20px 60px rgba(0,0,0,0.7), 0 0 40px rgba(212,175,55,0.08)",
+        }}
+      >
+        {children}
+      </div>
     </div>
   );
 }
@@ -121,19 +117,33 @@ export default function TechHeader() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [openMenu, setOpenMenu] = useState<MenuId | null>(null);
   const [scrolled, setScrolled] = useState(false);
-  const { scrollYProgress } = useScroll();
-  const progress = useSpring(scrollYProgress, {
-    stiffness: 140,
-    damping: 28,
-    restDelta: 0.001,
-  });
+  const [progress, setProgress] = useState(0);
 
   const closeMenu = useCallback(() => setOpenMenu(null), []);
 
+  // One rAF-throttled listener drives both the header background and the
+  // progress bar, replacing framer-motion's useScroll/useSpring.
   useEffect(() => {
-    const handleScroll = () => setScrolled(window.scrollY > 20);
-    window.addEventListener("scroll", handleScroll, { passive: true });
-    return () => window.removeEventListener("scroll", handleScroll);
+    let frame = 0;
+    const onScroll = () => {
+      if (frame) return;
+      frame = requestAnimationFrame(() => {
+        frame = 0;
+        const y = window.scrollY;
+        const max =
+          document.documentElement.scrollHeight - window.innerHeight;
+        setScrolled(y > 20);
+        setProgress(max > 0 ? Math.min(y / max, 1) : 0);
+      });
+    };
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll, { passive: true });
+    return () => {
+      if (frame) cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+    };
   }, []);
 
   // Escape closes the mobile sheet, and the page behind it must not scroll.
@@ -341,10 +351,10 @@ export default function TechHeader() {
 
 
         {/* Scroll progress bar */}
-        <motion.div
+        <div
           className="absolute bottom-0 left-0 right-0 h-[2px] origin-left"
           style={{
-            scaleX: progress,
+            transform: `scaleX(${progress})`,
             background: "linear-gradient(90deg, #D4AF37, #F5D56A)",
           }}
           aria-hidden="true"
@@ -356,17 +366,12 @@ export default function TechHeader() {
         panel version stopped partway down the screen with hero content
         showing underneath and the gold CTA clipped mid-button.
       */}
-      <AnimatePresence>
-        {isMenuOpen && (
-          <motion.div
-            id="mobile-menu"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.2 }}
-            /* z-40 sits above page content but below the z-50 header, so the
-               close button stays reachable while the sheet covers the page. */
-            className="lg:hidden fixed inset-x-0 bottom-0 top-16 z-40 overflow-y-auto overscroll-contain"
+      {isMenuOpen && (
+        <div
+          id="mobile-menu"
+          /* z-40 sits above page content but below the z-50 header, so the
+             close button stays reachable while the sheet covers the page. */
+          className="mobile-sheet lg:hidden fixed inset-x-0 bottom-0 top-16 z-40 overflow-y-auto overscroll-contain"
             style={{
               background: "rgba(8,11,22,0.99)",
               backdropFilter: "blur(24px)",
@@ -482,9 +487,8 @@ export default function TechHeader() {
                 </div>
               </div>
             </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
+        </div>
+      )}
     </>
   );
 }

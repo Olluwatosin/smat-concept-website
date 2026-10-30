@@ -3,7 +3,6 @@ import type { Metadata, Viewport } from "next";
 import { Inter, Space_Grotesk } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 import Script from "next/script";
-import Providers from "./components/Providers";
 import JsonLd from "./components/JsonLd";
 import { COMPANY, SITE_URL } from "@/lib/company";
 import { organizationSchema, websiteSchema } from "@/lib/schema";
@@ -84,7 +83,7 @@ export default function RootLayout({
 
         <JsonLd data={[organizationSchema(), websiteSchema()]} />
 
-        <Providers>{children}</Providers>
+        {children}
 
         <Analytics />
         {/*

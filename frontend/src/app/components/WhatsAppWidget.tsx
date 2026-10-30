@@ -1,6 +1,5 @@
 "use client";
 
-import { motion } from "framer-motion";
 import { whatsappLink } from "@/lib/company";
 import { track } from "@/lib/analytics";
 
@@ -12,24 +11,28 @@ function WhatsAppLogo() {
   );
 }
 
+/**
+ * Entrance and hover are CSS (`.wa-widget` in globals.css) rather than
+ * framer-motion. This component renders on every page, so keeping it
+ * motion-free keeps the animation library out of the shared bundle.
+ */
 export default function WhatsAppWidget() {
   return (
-    <motion.div
-      initial={{ scale: 0, opacity: 0 }}
-      animate={{ scale: 1, opacity: 1 }}
-      transition={{ delay: 2.5, type: "spring", stiffness: 200 }}
-      className="fixed right-6 z-50"
-      style={{ bottom: "max(1.5rem, calc(1.5rem + env(safe-area-inset-bottom, 0px)))" }}
+    <div
+      className="wa-widget fixed right-6 z-50"
+      style={{
+        bottom: "max(1.5rem, calc(1.5rem + env(safe-area-inset-bottom, 0px)))",
+      }}
     >
-      <motion.a
-        href={whatsappLink("Hi! I'm interested in SMAT Concept's services. Can we discuss?")}
+      <a
+        href={whatsappLink(
+          "Hi! I'm interested in SMAT Concept's services. Can we discuss?"
+        )}
         target="_blank"
         rel="noopener noreferrer"
         aria-label="Chat with us on WhatsApp"
         onClick={() => track("WhatsApp Clicked", { location: "floating widget" })}
-        whileHover={{ scale: 1.1 }}
-        whileTap={{ scale: 0.9 }}
-        className="flex items-center gap-2 px-4 py-3 rounded-full font-semibold text-sm shadow-2xl"
+        className="flex items-center gap-2 px-4 py-3 rounded-full font-semibold text-sm shadow-2xl transition-transform duration-200 hover:scale-110 active:scale-95"
         style={{
           background: "linear-gradient(135deg, #25D366 0%, #128C7E 100%)",
           color: "#fff",
@@ -38,7 +41,7 @@ export default function WhatsAppWidget() {
       >
         <WhatsAppLogo />
         <span className="hidden md:inline">Chat with us</span>
-      </motion.a>
-    </motion.div>
+      </a>
+    </div>
   );
 }
