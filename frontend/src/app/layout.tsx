@@ -2,7 +2,11 @@ import "./globals.css";
 import type { Metadata, Viewport } from "next";
 import { Inter, Space_Grotesk } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
+import Script from "next/script";
 import Providers from "./components/Providers";
+import JsonLd from "./components/JsonLd";
+import { COMPANY, SITE_URL } from "@/lib/company";
+import { organizationSchema, websiteSchema } from "@/lib/schema";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
 const spaceGrotesk = Space_Grotesk({
@@ -19,10 +23,10 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://smatconcept.com.ng"),
+  metadataBase: new URL(SITE_URL),
   title: {
-    default: "SMAT Concept & Innovative Solutions Ltd",
-    template: "%s | SMAT Concept",
+    default: COMPANY.legalName,
+    template: `%s | ${COMPANY.shortName}`,
   },
   description:
     "Your fastest route to the digital world. AI workspace apps, data analysis, web development, smart farming, home automation, and more — built for African businesses.",
@@ -37,57 +41,64 @@ export const metadata: Metadata = {
   ],
   icons: { icon: "/mainlogo.png", apple: "/mainlogo.png" },
   openGraph: {
-    title: "SMAT Concept & Innovative Solutions Ltd",
+    title: COMPANY.legalName,
     description:
       "Transforming Africa through cutting-edge technology — AI · Data · Web · IoT · Automation",
-    url: "https://smatconcept.com.ng",
-    siteName: "SMAT Concept",
-    images: [{ url: "/og.png", width: 1200, height: 630, alt: "SMAT Concept — Your Fastest Route to the Digital World" }],
+    url: SITE_URL,
+    siteName: COMPANY.shortName,
+    images: [
+      {
+        url: "/og.jpg",
+        width: 1200,
+        height: 630,
+        alt: "SMAT Concept — Your Fastest Route to the Digital World",
+      },
+    ],
     type: "website",
     locale: "en_NG",
   },
   twitter: {
     card: "summary_large_image",
-    title: "SMAT Concept & Innovative Solutions Ltd",
+    title: COMPANY.legalName,
     description: "Transforming Africa through cutting-edge technology.",
-    images: ["/og.png"],
+    images: ["/og.jpg"],
   },
   robots: { index: true, follow: true },
 };
 
-const jsonLd = {
-  "@context": "https://schema.org",
-  "@type": "Organization",
-  name: "SMAT Concept & Innovative Solutions Ltd",
-  url: "https://smatconcept.com.ng",
-  logo: "https://smatconcept.com.ng/mainlogo.png",
-  email: "smatconceptsolutions@gmail.com",
-  telephone: "+2348101235007",
-  description:
-    "AI workspace apps, data analysis, web development, smart farming, home automation, and IoT — built for African businesses.",
-  areaServed: "NG",
-  sameAs: [
-    "https://www.instagram.com/smatconcept",
-    "https://www.facebook.com/share/1DCRm9Hzvw/",
-  ],
-  contactPoint: {
-    "@type": "ContactPoint",
-    telephone: "+2348101235007",
-    contactType: "customer service",
-    availableLanguage: ["English"],
-  },
-};
-
-export default function RootLayout({ children }: { children: React.ReactNode }) {
+export default function RootLayout({
+  children,
+}: {
+  children: React.ReactNode;
+}) {
   return (
     <html lang="en" className={`${inter.variable} ${spaceGrotesk.variable}`}>
       <body className="bg-[#080B16] text-gray-100 antialiased font-sans">
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-        />
+        {/*
+          Keyboard users previously had to tab through the entire header on
+          every page. Visually hidden until focused.
+        */}
+        <a href="#main" className="skip-link">
+          Skip to main content
+        </a>
+
+        <JsonLd data={[organizationSchema(), websiteSchema()]} />
+
         <Providers>{children}</Providers>
+
         <Analytics />
+        {/*
+          Plausible — cookie-free, so no consent banner is required. Loaded from
+          plausible.io, which next.config.ts allows in script-src/connect-src.
+          `manual` + the pageview-props extension lets us fire conversion events
+          (see lib/analytics.ts) alongside automatic pageviews.
+        */}
+        <Script
+          defer
+          data-domain="smatconcept.com.ng"
+          src="https://plausible.io/js/script.tagged-events.js"
+          strategy="afterInteractive"
+        />
       </body>
     </html>
   );

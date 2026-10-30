@@ -4,6 +4,7 @@ import { useState } from "react";
 import { motion } from "framer-motion";
 import { CheckCircle, ArrowRight, MessageCircle, Settings2, Layout, Database, Shield, Zap, Star } from "lucide-react";
 import TechHeader from "../components/TechHeader";
+import { SERVICES } from "@/lib/services";
 import WhatsAppWidget from "../components/WhatsAppWidget";
 import Footer from "../components/Footer";
 import ServiceCalculator from "../components/ServiceCalculator";
@@ -39,6 +40,9 @@ const solutionBuilders = [
   }
 ];
 
+const naira = (n: number) => `₦${n.toLocaleString("en-NG")}`;
+const cheapest = Math.min(...SERVICES.map((s) => s.basePrice));
+
 export default function PricingPage() {
   const [selectedNeeds, setSelectedNeeds] = useState<string[]>([]);
 
@@ -52,7 +56,7 @@ export default function PricingPage() {
     <div style={{ background: "#080B16", minHeight: "100vh" }}>
       <TechHeader />
 
-      <main className="pt-20 lg:pt-24">
+      <main id="main" className="pt-20 lg:pt-24">
         {/* ── Hero ── */}
         <section className="relative overflow-hidden py-24 px-4 dot-grid">
           <div className="absolute inset-0" style={{ background: "radial-gradient(ellipse at 50% 0%, rgba(212,175,55,0.08) 0%, transparent 65%)" }} />
@@ -60,15 +64,60 @@ export default function PricingPage() {
             <motion.div {...fadeUp} transition={{ duration: 0.4 }} className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full mb-6 text-sm font-bold uppercase tracking-widest" style={{ background: 'rgba(212,175,55,0.1)', border: '1px solid rgba(212,175,55,0.3)', color: '#D4AF37' }}>
               <Zap size={14} /> Custom Solutions Only
             </motion.div>
-            <motion.h1 {...fadeUp} transition={{ duration: 0.6, delay: 0.1 }}
-              className="text-4xl sm:text-6xl md:text-8xl font-black mb-6 leading-tight text-white tracking-tight">
-              Pricing Built Around<br />
+            {/* Full opacity on first paint — LCP element. */}
+            <h1 className="text-4xl sm:text-6xl md:text-7xl font-black mb-6 leading-[1.05] text-white tracking-tight">
+              Pricing Built Around{" "}
               <span className="text-gold-gradient">Your Reality</span>
-            </motion.h1>
-            <motion.p {...fadeUp} transition={{ duration: 0.6, delay: 0.2 }}
-              className="text-xl text-gray-400 max-w-2xl mx-auto leading-relaxed">
-              We don't use generic price tags. We build high-performance technology tailored to your specific needs, scale, and timeline. 
-            </motion.p>
+            </h1>
+            <p className="text-xl text-gray-400 max-w-2xl mx-auto leading-relaxed mb-10">
+              We don&apos;t use generic price tags. We build technology tailored
+              to your needs, scale and timeline — but you should not have to
+              guess at the order of magnitude.
+            </p>
+
+            {/*
+              A visible starting figure above the fold. Buyers filter by budget,
+              and a page with no number at all loses them before the calculator.
+            */}
+            <div
+              className="inline-flex flex-col sm:flex-row items-center gap-x-8 gap-y-4 px-8 py-6 rounded-2xl"
+              style={{
+                background: "rgba(15,22,41,0.6)",
+                border: "1px solid rgba(212,175,55,0.22)",
+              }}
+            >
+              <div className="text-center sm:text-left">
+                <p className="text-[10px] uppercase tracking-widest text-gray-500 mb-1">
+                  Projects start from
+                </p>
+                <p className="font-display text-3xl font-black text-gold-gradient leading-none">
+                  {naira(cheapest)}
+                </p>
+              </div>
+              <div
+                className="hidden sm:block w-px h-12"
+                style={{ background: "rgba(212,175,55,0.2)" }}
+                aria-hidden="true"
+              />
+              <div className="text-center sm:text-left max-w-xs">
+                <p className="text-sm text-gray-400 leading-relaxed">
+                  Most engagements land between{" "}
+                  <span className="text-white font-semibold">{naira(150000)}</span> and{" "}
+                  <span className="text-white font-semibold">{naira(2000000)}</span>{" "}
+                  depending on scope. Estimate yours below.
+                </p>
+              </div>
+            </div>
+
+            <p className="mt-6">
+              <a
+                href="#calculator"
+                className="text-sm font-semibold inline-flex items-center gap-1.5"
+                style={{ color: "#D4AF37" }}
+              >
+                Estimate my project ↓
+              </a>
+            </p>
           </div>
         </section>
 
@@ -136,7 +185,7 @@ export default function PricingPage() {
           <div className="max-w-5xl mx-auto grid md:grid-cols-2 gap-16 items-center">
             <motion.div {...fadeUp}>
               <h2 className="text-3xl md:text-5xl font-black text-white mb-8 leading-tight">
-                No Hidden Fees.<br />
+                No Hidden Fees.{" "}<br />
                 <span className="text-gold-gradient">No Rigid Templates.</span>
               </h2>
               <div className="space-y-6">
@@ -162,7 +211,7 @@ export default function PricingPage() {
                <div className="text-center relative z-10">
                   <p className="text-sm font-bold text-gold uppercase tracking-[0.2em] mb-4">Investment Strategy</p>
                   <div className="text-4xl font-black text-white leading-tight">
-                    Premium Quality<br />
+                    Premium Quality{" "}<br />
                     Fairly Decided
                   </div>
                </div>

@@ -67,7 +67,7 @@ export default function AboutPage() {
     <div style={{ background: "#080B16", minHeight: "100vh" }}>
       <TechHeader />
 
-      <main className="pt-20 lg:pt-24">
+      <main id="main" className="pt-20 lg:pt-24">
 
         {/* ── Hero ── */}
         <section className="relative overflow-hidden py-16 md:py-24 px-4 dot-grid">

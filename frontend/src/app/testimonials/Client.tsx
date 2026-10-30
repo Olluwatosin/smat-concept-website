@@ -109,6 +109,8 @@ export default function TestimonialsPage() {
     >
       <TechHeader />
 
+
+      <main id="main">
       {/* ─── HERO ─────────────────────────────────────────────────── */}
       <section
         className="relative pt-24 pb-16 md:pt-32 md:pb-24 px-4 overflow-hidden"
@@ -488,6 +490,8 @@ export default function TestimonialsPage() {
           </motion.div>
         </div>
       </section>
+      </main>
+
 
       <Footer />
       <WhatsAppWidget />

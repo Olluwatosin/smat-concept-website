@@ -43,6 +43,8 @@ export default function IoTPage() {
     <div className="min-h-screen" style={{ backgroundColor: "#080B16", color: "#F9FAFB" }}>
       <TechHeader />
 
+
+      <main id="main">
       {/* HERO */}
       <section className="relative pt-20 lg:pt-24 pb-16 overflow-hidden">
         <div className="absolute inset-0 dot-grid opacity-60" />
@@ -55,7 +57,7 @@ export default function IoTPage() {
           </motion.div>
           <motion.h1 {...fadeUp} transition={{ delay: 0.1, duration: 0.55 }} className="text-2xl sm:text-4xl md:text-6xl font-bold mb-4 leading-tight">
             <span className="text-gold-gradient">Connected Ecosystems</span>
-            <br /><span className="text-white">That Think</span>
+            {" "}<br /><span className="text-white">That Think</span>
           </motion.h1>
           <motion.p {...fadeUp} transition={{ delay: 0.2, duration: 0.55 }} className="text-lg text-gray-400 max-w-2xl mx-auto mb-8">
             We design and deploy custom IoT systems — from edge sensors to cloud dashboards — that give your operations real-time intelligence and automated control.
@@ -147,6 +149,8 @@ export default function IoTPage() {
           Or email us at <span style={{ color: "#D4AF37" }}>hello@smatconcept.com.ng</span>
         </motion.p>
       </section>
+      </main>
+
 
       <Footer />
       <WhatsAppWidget />

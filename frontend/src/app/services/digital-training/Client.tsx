@@ -48,6 +48,8 @@ export default function DigitalTrainingPage() {
     <div className="min-h-screen bg-navy-dark text-gray-100">
       <TechHeader />
 
+
+      <main id="main">
       {/* HERO */}
       <section className="relative pt-20 lg:pt-24 pb-16 overflow-hidden">
         <div className="absolute inset-0 dot-grid opacity-30" />
@@ -60,7 +62,7 @@ export default function DigitalTrainingPage() {
             <span className="text-sm font-bold text-gold uppercase tracking-wider">Digital Training & Classes</span>
           </motion.div>
           <motion.h1 {...fadeUp} transition={{ delay: 0.1 }} className="text-4xl md:text-7xl font-black mb-6 leading-tight tracking-tight">
-            Empowering the Next<br />
+            Empowering the Next{" "}<br />
             <span className="text-gold-gradient">Generation of Talent</span>
           </motion.h1>
           <motion.p {...fadeUp} transition={{ delay: 0.2 }} className="text-lg md:text-xl text-gray-400 max-w-2xl mx-auto mb-10 leading-relaxed">
@@ -78,7 +80,7 @@ export default function DigitalTrainingPage() {
       <section className="section-divider py-24 max-w-6xl mx-auto px-6">
         <div className="grid lg:grid-cols-2 gap-16 items-center">
           <motion.div {...fadeUp}>
-            <h2 className="text-3xl md:text-4xl font-black mb-8 text-white">Industry-Ready<br /><span className="text-gold-gradient">Technical Education</span></h2>
+            <h2 className="text-3xl md:text-4xl font-black mb-8 text-white">Industry-Ready{" "}<br /><span className="text-gold-gradient">Technical Education</span></h2>
             <div className="space-y-6 text-gray-400 text-lg leading-relaxed">
               <p>
                 At SMAT Concept, we don't just teach code; we teach craftsmanship. Our training programs are born out of our real-world engineering experience. 
@@ -153,6 +155,8 @@ export default function DigitalTrainingPage() {
           </motion.div>
         </div>
       </section>
+      </main>
+
 
       <Footer />
       <WhatsAppWidget />

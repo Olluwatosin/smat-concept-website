@@ -30,14 +30,17 @@ function Frame({
   url,
   children,
   className = "",
+  "aria-hidden": ariaHidden,
 }: {
   url: string;
   children: React.ReactNode;
   className?: string;
+  "aria-hidden"?: boolean | "true" | "false";
 }) {
   return (
     <div
       className={`rounded-xl overflow-hidden ${className}`}
+      aria-hidden={ariaHidden}
       style={{
         background: "#0F1629",
         border: "1px solid rgba(212,175,55,0.14)",
@@ -241,32 +244,47 @@ function Panel({ title, children, className = "" }: { title: string; children: R
 
 /* ── Full dashboard ───────────────────────────────────────── */
 export default function DashboardMock({ className = "" }: { className?: string }) {
+  /*
+    The figures here are illustrative, not real client data. Exposing them as
+    labelled charts told screen-reader users they were reading actual numbers,
+    and the 9–10px caption text inside also failed contrast. It is decoration:
+    described once, hidden from the tree below.
+  */
   return (
-    <Frame url="app.smatconcept.com.ng/operations" className={className}>
-      <div className="p-3 sm:p-4 space-y-3">
-        <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
-          <Kpi label="Revenue MTD" value="₦4.2M" delta="+18%" accent={MARK.teal} />
-          <Kpi label="Orders" value="1,284" delta="+9%" accent={MARK.teal} />
-          <Kpi label="On-time" value="96.4%" accent={MARK.gold} />
-          <Kpi label="Active clients" value="38" delta="+4" accent={MARK.teal} />
+    <div
+      role="img"
+      aria-label="Illustration of an operations dashboard with revenue, orders and on-time delivery panels"
+    >
+      <Frame
+        url="app.smatconcept.com.ng/operations"
+        className={className}
+        aria-hidden="true"
+      >
+        <div className="p-3 sm:p-4 space-y-3">
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
+            <Kpi label="Revenue MTD" value="₦4.2M" delta="+18%" accent={MARK.teal} />
+            <Kpi label="Orders" value="1,284" delta="+9%" accent={MARK.teal} />
+            <Kpi label="On-time" value="96.4%" accent={MARK.gold} />
+            <Kpi label="Active clients" value="38" delta="+4" accent={MARK.teal} />
+          </div>
+          <div className="grid sm:grid-cols-2 gap-3">
+            <Panel title="Orders · this week">
+              <Bars />
+            </Panel>
+            <Panel title="Revenue · indexed">
+              <Trend />
+            </Panel>
+          </div>
         </div>
-        <div className="grid sm:grid-cols-2 gap-3">
-          <Panel title="Orders · this week">
-            <Bars />
-          </Panel>
-          <Panel title="Revenue · indexed">
-            <Trend />
-          </Panel>
-        </div>
-      </div>
-    </Frame>
+      </Frame>
+    </div>
   );
 }
 
 /* ── Compact variant (bento cards / side panels) ──────────── */
 export function DashboardMockCompact({ className = "" }: { className?: string }) {
   return (
-    <Frame url="app.smatconcept.com.ng/insights" className={className}>
+    <Frame url="app.smatconcept.com.ng/insights" className={className} aria-hidden="true">
       <div className="p-3 space-y-3">
         <div className="grid grid-cols-2 gap-2">
           <Kpi label="Revenue MTD" value="₦4.2M" delta="+18%" accent={MARK.teal} />

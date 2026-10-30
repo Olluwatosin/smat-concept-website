@@ -58,6 +58,8 @@ export default function HomeAutomationPage() {
     <div className="min-h-screen" style={{ backgroundColor: "#080B16", color: "#F9FAFB" }}>
       <TechHeader />
 
+
+      <main id="main">
       {/* HERO */}
       <section className="relative pt-20 lg:pt-24 pb-16 overflow-hidden">
         <div className="absolute inset-0 dot-grid opacity-60" />
@@ -70,7 +72,7 @@ export default function HomeAutomationPage() {
           </motion.div>
           <motion.h1 {...fadeUp} transition={{ delay: 0.1, duration: 0.55 }} className="text-2xl sm:text-4xl md:text-6xl font-bold mb-4 leading-tight">
             <span className="text-gold-gradient">Your Home,</span>
-            <br /><span className="text-white">Intelligently Controlled</span>
+            {" "}<br /><span className="text-white">Intelligently Controlled</span>
           </motion.h1>
           <motion.p {...fadeUp} transition={{ delay: 0.2, duration: 0.55 }} className="text-lg text-gray-400 max-w-2xl mx-auto mb-8">
             Transform your house into a smart, secure, energy-efficient home. Control everything — lights, gates, ACs, CCTV cameras — from one app, anywhere in the world.
@@ -129,7 +131,7 @@ export default function HomeAutomationPage() {
             <div className="absolute inset-0 flex items-center px-10">
               <div>
                 <p className="text-3xl md:text-5xl font-black text-white mb-2">
-                  See Everything.<br />
+                  See Everything.{" "}<br />
                   <span className="text-gold-gradient">Miss Nothing.</span>
                 </p>
                 <p className="text-gray-300 text-sm md:text-base max-w-sm">
@@ -243,6 +245,8 @@ export default function HomeAutomationPage() {
           Or email us at <span style={{ color: "#D4AF37" }}>hello@smatconcept.com.ng</span>
         </motion.p>
       </section>
+      </main>
+
 
       <Footer />
       <WhatsAppWidget />

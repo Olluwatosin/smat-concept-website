@@ -37,6 +37,8 @@ export default function DataAnalysisPage() {
     <div className="min-h-screen bg-[#080B16] text-gray-100">
       <TechHeader />
 
+
+      <main id="main">
       {/* HERO */}
       <section className="relative pt-24 lg:pt-32 pb-16 overflow-hidden min-h-[90vh] flex items-center">
         <div className="absolute inset-0 dot-grid opacity-30" />
@@ -48,7 +50,7 @@ export default function DataAnalysisPage() {
               <span className="text-sm font-bold uppercase tracking-wider" style={{ color: '#D4AF37' }}>Data Analysis & Insights</span>
             </div>
             <h1 className="text-4xl md:text-7xl font-black mb-6 leading-tight tracking-tight text-white">
-              Turn Your Raw Data Into<br />
+              Turn Your Raw Data Into{" "}<br />
               <span className="text-gold-gradient">Strategic Intelligence</span>
             </h1>
             <p className="text-lg md:text-xl text-gray-400 max-w-xl mb-10 leading-relaxed">
@@ -102,7 +104,7 @@ export default function DataAnalysisPage() {
       <section className="section-divider py-24 max-w-6xl mx-auto px-6">
         <div className="grid lg:grid-cols-2 gap-16 items-center">
           <motion.div {...fadeUp}>
-            <h2 className="text-3xl md:text-4xl font-black mb-8 text-white">The Power of<br /><span className="text-gold-gradient">Informed Leadership</span></h2>
+            <h2 className="text-3xl md:text-4xl font-black mb-8 text-white">The Power of{" "}<br /><span className="text-gold-gradient">Informed Leadership</span></h2>
             <div className="space-y-6 text-gray-400 text-lg leading-relaxed">
               <p>
                 In today's fast-paced digital economy, data is your most valuable asset—but only if you can interpret it. SMAT Concept provides the technical bridge between raw numbers and profitable decisions.
@@ -176,6 +178,8 @@ export default function DataAnalysisPage() {
           </motion.div>
         </div>
       </section>
+      </main>
+
 
       <Footer />
       <WhatsAppWidget />

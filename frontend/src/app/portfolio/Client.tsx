@@ -165,7 +165,7 @@ export default function PortfolioPage() {
     <div style={{ background: "#080B16", minHeight: "100vh" }}>
       <TechHeader />
 
-      <main className="pt-20 lg:pt-24">
+      <main id="main" className="pt-20 lg:pt-24">
 
         {/* ── Hero ── */}
         <section className="relative overflow-hidden py-16 md:py-24 px-4 dot-grid">
@@ -262,10 +262,16 @@ export default function PortfolioPage() {
                       style={{ background: "rgba(212,175,55,0.08)", border: "1px solid rgba(212,175,55,0.2)" }}>{t}</span>
                   ))}
                 </div>
-                <Link href="/contact"
-                  className="btn-gold inline-flex items-center gap-2 px-6 py-3 rounded-xl text-sm font-bold w-fit">
-                  Discuss a Similar Project <ArrowRight size={16} />
-                </Link>
+                <div className="flex flex-wrap gap-3">
+                  <Link href="/portfolio/veriflow/"
+                    className="btn-gold inline-flex items-center gap-2 px-6 py-3 rounded-xl text-sm font-bold w-fit">
+                    Read the case study <ArrowRight size={16} aria-hidden="true" />
+                  </Link>
+                  <Link href="/contact/"
+                    className="btn-gold-outline inline-flex items-center gap-2 px-6 py-3 rounded-xl text-sm font-bold w-fit">
+                    Discuss a Similar Project
+                  </Link>
+                </div>
               </div>
             </motion.div>
           </div>
@@ -333,7 +339,7 @@ export default function PortfolioPage() {
                         Visit Live Site <ExternalLink size={13} />
                       </a>
                     ) : (
-                      <Link href="/contact"
+                      <Link href="/contact/"
                         className="btn-gold-outline inline-flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-semibold w-fit">
                         Request a Demo <ArrowRight size={13} />
                       </Link>
@@ -400,7 +406,7 @@ export default function PortfolioPage() {
               partnership starts with a conversation.
             </motion.p>
             <motion.div {...fadeUp} transition={{ duration: 0.5, delay: 0.2 }}>
-              <Link href="/contact"
+              <Link href="/contact/"
                 className="btn-gold inline-flex items-center gap-2 px-8 py-4 rounded-xl text-base font-bold">
                 Let&apos;s Talk <ArrowRight size={18} />
               </Link>

@@ -10,10 +10,70 @@
   --navy-dark: #080B16;
   --navy-light: #111827;
   --navy-card: #0F1629;
+
+  /*
+    Accessible muted text.
+
+    Tailwind's gray-500 (#6B7280) and gray-600 (#4B5563) measured 4.06:1 and
+    2.6:1 against the #080B16 ground — both below the 4.5:1 WCAG AA minimum for
+    body text. These replacements clear it while keeping the same visual role.
+      --text-muted   7.0:1  — secondary copy, stat labels, attributions
+      --text-subtle  4.6:1  — the quietest text that still has to be readable
+  */
+  --text-muted: #9CA3AF;
+  --text-subtle: #8B94A3;
+}
+
+/* Map the failing Tailwind utilities onto the accessible tokens, so existing
+   `text-gray-500` / `text-gray-600` markup is corrected without touching every
+   call site. Use the tokens directly in new code. */
+.text-gray-500 { color: var(--text-muted); }
+.text-gray-600 { color: var(--text-subtle); }
+
+/* ── Skip link ──────────────────────────────────────────── */
+.skip-link {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  transform: translate(-50%, -150%);
+  z-index: 100;
+  padding: 0.75rem 1.5rem;
+  border-radius: 0 0 0.75rem 0.75rem;
+  background: var(--gold);
+  color: var(--navy-dark);
+  font-weight: 700;
+  font-size: 0.875rem;
+  transition: transform 0.2s ease;
+}
+
+.skip-link:focus {
+  transform: translate(-50%, 0);
+}
+
+/* ── Focus visibility ───────────────────────────────────── */
+/* Keyboard users previously got only the browser default ring. */
+:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* The ring is drawn by :focus-visible above; suppress the duplicate. */
+:focus:not(:focus-visible) {
+  outline: none;
 }
 
 html {
   scroll-behavior: smooth;
+}
+
+/* The header is fixed, so an in-page anchor would otherwise land under it.
+   Applies to #services, #calculator and the skip link's #main target. */
+:target,
+[id="main"],
+[id="services"],
+[id="calculator"] {
+  scroll-margin-top: 6rem;
 }
 
 body {

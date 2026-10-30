@@ -87,6 +87,8 @@ export default function GoodwillPage() {
     >
       <TechHeader />
 
+
+      <main id="main">
       {/* ─── HERO ─────────────────────────────────────────────────── */}
       <section
         className="relative pt-24 pb-16 md:pt-32 md:pb-28 px-4 overflow-hidden"
@@ -186,7 +188,7 @@ export default function GoodwillPage() {
               <h2 className="text-4xl lg:text-5xl font-black text-white mb-7 leading-tight">
                 Technology is{" "}
                 <span className="text-gold-gradient">a right,</span>
-                <br />
+                {" "}<br />
                 not a privilege.
               </h2>
 
@@ -668,6 +670,8 @@ export default function GoodwillPage() {
           </motion.div>
         </div>
       </section>
+      </main>
+
 
       <Footer />
       <WhatsAppWidget />

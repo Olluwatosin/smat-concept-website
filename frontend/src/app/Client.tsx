@@ -5,11 +5,12 @@ import Link from "next/link";
 import Image from "next/image";
 import { motion, useInView } from "framer-motion";
 import {
-  CheckSquare, Globe, Leaf, Home as HomeIcon, Database, Shield, Cpu, Zap,
-  ArrowRight, Star, Users, Award, TrendingUp,
+  Shield, Cpu, ArrowRight, Star, Users, Award, TrendingUp,
   CheckCircle, MessageCircle, Phone, Mail, BarChart3, Binary,
   Sparkles, Rocket, Brain
 } from "lucide-react";
+import { SERVICES, serviceHref } from "@/lib/services";
+import { STATS, COMPANY, whatsappLink } from "@/lib/company";
 import TechHeader from "./components/TechHeader";
 import WhatsAppWidget from "./components/WhatsAppWidget";
 import Footer from "./components/Footer";
@@ -85,6 +86,7 @@ export default function Home() {
     <div className="min-h-screen bg-[#080B16] overflow-x-hidden">
       <TechHeader />
 
+      <main id="main">
       {/* ── HERO ──────────────────────────────────────────── */}
       <section className="relative min-h-screen flex flex-col items-center justify-center overflow-hidden pt-24 pb-16">
         {/* Layered backgrounds */}
@@ -111,62 +113,40 @@ export default function Home() {
 
         <div className="relative z-10 max-w-5xl mx-auto px-6 text-center flex-1 flex flex-col justify-center">
           {/* Badge */}
-          <motion.div
-            initial={{ opacity: 0, scale: 0.85 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.5 }}
-            className="section-badge mx-auto mb-8"
-          >
-            <Sparkles className="w-3.5 h-3.5" />
+          <div className="section-badge mx-auto mb-8">
+            <Sparkles className="w-3.5 h-3.5" aria-hidden="true" />
             Leading Africa in AI & Data-Driven Solutions
-          </motion.div>
+          </div>
 
           {/* Headline */}
-          <motion.h1
-            initial={{ opacity: 0, y: 36 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.9, delay: 0.15, ease: "easeOut" }}
+          <h1
             className="font-display text-[2.6rem] sm:text-7xl md:text-[88px] font-black mb-6 leading-[0.98] sm:leading-[0.95] text-white tracking-tight text-balance"
           >
             Your Fastest Route
-            <span className="block text-gold-gradient mt-2">to the Digital World</span>
-          </motion.h1>
+            {" "}<span className="block text-gold-gradient mt-2">to the Digital World</span>
+          </h1>
 
           {/* Subtext */}
-          <motion.p
-            initial={{ opacity: 0, y: 24 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.35 }}
-            className="text-lg md:text-xl text-gray-400 max-w-2xl mx-auto mb-10 leading-relaxed"
-          >
+          <p className="text-lg md:text-xl text-gray-400 max-w-2xl mx-auto mb-10 leading-relaxed">
             We build high-performance technology — AI workspace apps, smart automation,
             data intelligence — that scales African businesses to world-class standards.
-          </motion.p>
+          </p>
 
           {/* CTAs */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, delay: 0.5 }}
-            className="flex flex-col sm:flex-row gap-4 justify-center mb-16"
-          >
-            <motion.button
-              whileHover={{ scale: 1.04 }}
-              whileTap={{ scale: 0.96 }}
-              className="btn-gold px-9 py-4 rounded-full font-bold text-lg flex items-center justify-center gap-2"
-              onClick={() => document.getElementById("services")?.scrollIntoView({ behavior: "smooth" })}
+          <div className="flex flex-col sm:flex-row gap-4 justify-center mb-16">
+            <a
+              href="#services"
+              className="btn-gold px-9 py-4 rounded-full font-bold text-lg flex items-center justify-center gap-2 transition-transform hover:scale-105"
             >
-              Explore Services <ArrowRight className="w-5 h-5" />
-            </motion.button>
-            <motion.a
-              href="/contact"
-              whileHover={{ scale: 1.04 }}
-              whileTap={{ scale: 0.96 }}
-              className="btn-gold-outline px-9 py-4 rounded-full font-bold text-lg flex items-center justify-center gap-2"
+              Explore Services <ArrowRight className="w-5 h-5" aria-hidden="true" />
+            </a>
+            <Link
+              href="/contact/"
+              className="btn-gold-outline px-9 py-4 rounded-full font-bold text-lg flex items-center justify-center gap-2 transition-transform hover:scale-105"
             >
-              <MessageCircle className="w-5 h-5" /> Start a Project
-            </motion.a>
-          </motion.div>
+              <MessageCircle className="w-5 h-5" aria-hidden="true" /> Start a Project
+            </Link>
+          </div>
 
           {/* Stats */}
           <motion.div
@@ -175,10 +155,14 @@ export default function Home() {
             transition={{ duration: 0.8, delay: 0.75 }}
             className="grid grid-cols-2 md:grid-cols-4 gap-6 pt-10 section-divider"
           >
-            <AnimatedStat value={50} suffix="+" label="Projects Delivered" />
-            <AnimatedStat value={10} suffix="+" label="Industries Served" />
-            <AnimatedStat value={100} suffix="%" label="Client Satisfaction" />
-            <AnimatedStat value={24} suffix="/7" label="Expert Support" />
+            {STATS.map((stat) => (
+              <AnimatedStat
+                key={stat.label}
+                value={stat.value}
+                suffix={stat.suffix}
+                label={stat.label}
+              />
+            ))}
           </motion.div>
 
           {/* Platforms strip — social proof */}
@@ -188,17 +172,18 @@ export default function Home() {
             transition={{ duration: 0.8, delay: 1 }}
             className="mt-12"
           >
-            <p className="text-[10px] uppercase tracking-[0.25em] text-gray-600 font-semibold mb-4">
+            <p className="text-[11px] uppercase tracking-[0.25em] text-gray-400 font-semibold mb-4">
               The team behind platforms like
             </p>
             <div className="flex flex-wrap items-center justify-center gap-x-8 gap-y-3">
               {builtPlatforms.map((p) => (
-                <span
+                <Link
                   key={p}
-                  className="font-display text-sm sm:text-base font-bold text-gray-600 hover:text-[#D4AF37] transition-colors duration-300 cursor-default"
+                  href="/portfolio/"
+                  className="font-display text-sm sm:text-base font-bold text-gray-300 hover:text-[#D4AF37] transition-colors duration-300"
                 >
                   {p}
-                </span>
+                </Link>
               ))}
             </div>
           </motion.div>
@@ -248,11 +233,11 @@ export default function Home() {
           >
             <div className="section-badge mb-5">Our Core Business Divisions</div>
             <h2 className="font-display text-4xl md:text-6xl font-black text-white leading-[1.05]">
-              Transforming Africa Through<br />
+              Transforming Africa Through{" "}<br />
               <span className="text-gold-gradient">Integrated Excellence</span>
             </h2>
             <p className="text-gray-400 mt-4 text-lg leading-relaxed">
-              Ten specialist divisions. One integrated team. Proven real-world results.
+              Eleven specialist divisions. One integrated team. Proven real-world results.
             </p>
           </motion.div>
 
@@ -268,7 +253,7 @@ export default function Home() {
               className="lg:col-span-2 relative rounded-2xl overflow-hidden group cursor-pointer min-h-[340px]"
               style={{ background: "rgba(15,22,41,0.7)", border: "1px solid rgba(212,175,55,0.12)" }}
             >
-              <Link href="/services/data-analysis" className="absolute inset-0 z-20" aria-label="Data Analysis" />
+              <Link href="/services/data-analysis/" className="absolute inset-0 z-20" aria-label="Data Analysis" />
 
               {/* Native dashboard mock — fills right half */}
               <div className="absolute inset-y-0 right-0 w-[58%] hidden md:flex items-center justify-end pr-[-2rem] opacity-80 group-hover:opacity-100 transition-all duration-700">
@@ -289,7 +274,7 @@ export default function Home() {
                   </div>
                   <div className="section-badge mb-3" style={{ fontSize: "10px" }}>Flagship Division</div>
                   <h3 className="font-display text-2xl md:text-3xl font-black text-white mb-2 leading-tight">
-                    Data Analysis<br />&amp; Insights
+                    Data Analysis{" "}<br />&amp; Insights
                   </h3>
                   <p className="text-gray-400 text-sm leading-relaxed max-w-xs mb-6">
                     Turn raw business data into strategic intelligence — predictive models, live dashboards, and AI-driven forecasting built for real operations.
@@ -319,7 +304,7 @@ export default function Home() {
               className="spot-card relative rounded-2xl overflow-hidden group cursor-pointer min-h-[340px] flex flex-col"
               style={{ background: "rgba(15,22,41,0.7)", border: "1px solid rgba(212,175,55,0.12)" }}
             >
-              <Link href="/services/ai-workspace" className="absolute inset-0 z-10" aria-label="AI Workspace" />
+              <Link href="/services/ai-workspace/" className="absolute inset-0 z-10" aria-label="AI Workspace" />
               <div className="absolute top-0 left-0 right-0 h-0.5 bg-gradient-to-r from-[#D4AF37] to-transparent" />
 
               {/* Animated grid background */}
@@ -351,81 +336,34 @@ export default function Home() {
 
           {/* ── Rows 2–3: eight divisions, one accent system ── */}
           <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
-            {[
-              {
-                id: "web-development", name: "Web Development", tagline: "Fast, beautiful, revenue-generating apps",
-                icon: Globe,
-                features: ["Custom frontend & backend", "E-commerce integration", "PWA & mobile-ready"],
-                href: "/services/web-development",
-              },
-              {
-                id: "task-management", name: "Task Management", tagline: "Veriflow, CivicDesk & more",
-                icon: CheckSquare,
-                features: ["Custom Kanban boards", "Team real-time sync", "Automated reporting"],
-                href: "/services/task-management",
-              },
-              {
-                id: "smart-farming", name: "Smart Farming", tagline: "IoT-powered agriculture",
-                icon: Leaf,
-                features: ["Soil & climate sensors", "Auto-irrigation control", "AI crop monitoring"],
-                href: "/services/smart-farming",
-              },
-              {
-                id: "home-automation", name: "Home Automation & CCTV", tagline: "Smart home. Total control.",
-                icon: HomeIcon,
-                features: ["CCTV installation", "Remote phone control", "Smart gate & lighting"],
-                href: "/services/home-automation",
-              },
-              {
-                id: "document-digitalization", name: "Document Digitalization", tagline: "Paper to searchable intelligence",
-                icon: Database,
-                features: ["High-volume OCR scanning", "Auto-classification", "Full-text search"],
-                href: "/services/document-digitalization",
-              },
-              {
-                id: "digital-training", name: "Digital Training", tagline: "Empowering Africa's tech talent",
-                icon: Users,
-                features: ["Full-stack development", "Data science classes", "1-on-1 mentorship"],
-                href: "/services/digital-training",
-              },
-              {
-                id: "networking", name: "Networking & Security", tagline: "Enterprise-grade protection",
-                icon: Shield,
-                features: ["Network design & install", "Firewall & VPN", "24/7 monitoring"],
-                href: "/services/networking",
-              },
-              {
-                id: "energy", name: "Energy Solutions", tagline: "Reliable power for Africa",
-                icon: Zap,
-                features: ["Solar panel installation", "Battery storage", "Energy dashboards"],
-                href: "/services/energy",
-              },
-            ].map((svc, i) => {
+            {SERVICES.filter((svc) => !svc.featured).map((svc, i) => {
               const Icon = svc.icon;
               return (
                 <motion.div
-                  key={svc.id}
+                  key={svc.slug}
                   initial={{ opacity: 0, y: 28 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ duration: 0.5, delay: (i % 4) * 0.07 }}
                   onMouseMove={spot}
-                  className="spot-card relative rounded-2xl overflow-hidden group cursor-pointer p-6 flex flex-col transition-all duration-300 hover:border-[rgba(212,175,55,0.35)]"
+                  className="spot-card relative rounded-2xl overflow-hidden group p-6 flex flex-col transition-all duration-300 hover:border-[rgba(212,175,55,0.35)]"
                   style={{ background: "rgba(15,22,41,0.55)", border: "1px solid rgba(212,175,55,0.1)", backdropFilter: "blur(12px)" }}
                 >
-                  <Link href={svc.href} className="absolute inset-0 z-10" aria-label={svc.name} />
+                  <Link href={serviceHref(svc.slug)} className="absolute inset-0 z-10">
+                    <span className="sr-only">{svc.name}</span>
+                  </Link>
                   <div
                     className="absolute top-0 left-0 right-0 h-0.5 opacity-0 group-hover:opacity-100 transition-opacity duration-300"
                     style={{ background: "linear-gradient(90deg, #D4AF37, transparent)" }}
                   />
 
                   <div className="w-10 h-10 rounded-xl flex items-center justify-center mb-4 flex-shrink-0" style={{ background: "rgba(212,175,55,0.08)", border: "1px solid rgba(212,175,55,0.18)" }}>
-                    <Icon className="w-5 h-5" style={{ color: "#D4AF37" }} />
+                    <Icon className="w-5 h-5" style={{ color: "#D4AF37" }} aria-hidden="true" />
                   </div>
                   <h3 className="font-display text-base font-black text-white mb-1 leading-tight">{svc.name}</h3>
                   <p className="text-xs mb-4 font-medium text-gray-500">{svc.tagline}</p>
                   <ul className="space-y-1.5 flex-1">
-                    {svc.features.map((f) => (
+                    {svc.features.slice(0, 3).map((f) => (
                       <li key={f} className="flex items-start gap-1.5 text-xs text-gray-400">
                         <div className="w-1 h-1 rounded-full mt-1.5 flex-shrink-0" style={{ background: "rgba(212,175,55,0.6)" }} />
                         {f}
@@ -433,11 +371,20 @@ export default function Home() {
                     ))}
                   </ul>
                   <div className="mt-5 flex items-center gap-1.5 text-xs font-bold group-hover:gap-2.5 transition-all" style={{ color: "#D4AF37" }}>
-                    Explore <ArrowRight className="w-3.5 h-3.5" />
+                    Explore <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
                   </div>
                 </motion.div>
               );
             })}
+          </div>
+
+          <div className="mt-8 text-center">
+            <Link
+              href="/services/"
+              className="btn-gold-outline inline-flex items-center gap-2 px-7 py-3 rounded-full font-bold text-sm"
+            >
+              See all eleven divisions <ArrowRight className="w-4 h-4" aria-hidden="true" />
+            </Link>
           </div>
         </div>
       </section>
@@ -449,7 +396,7 @@ export default function Home() {
             <div className="section-badge mx-auto mb-5">Our Process</div>
             <h2 className="font-display text-4xl md:text-5xl font-black text-white mb-4">
               From Idea to Live Product —
-              <span className="block text-gold-gradient mt-1">In Weeks, Not Months</span>
+              {" "}<span className="block text-gold-gradient mt-1">In Weeks, Not Months</span>
             </h2>
             <p className="text-gray-400 max-w-xl mx-auto">
               We've refined our delivery process over dozens of projects. You know exactly where things stand at every step.
@@ -488,7 +435,7 @@ export default function Home() {
               <div className="section-badge mb-6">Why SMAT Concept</div>
               <h2 className="font-display text-4xl font-black text-white mb-6 leading-tight">
                 We Don&apos;t Just Build Tech.
-                <span className="block text-gold-gradient mt-1">We Build Futures.</span>
+                {" "}<span className="block text-gold-gradient mt-1">We Build Futures.</span>
               </h2>
               <p className="text-gray-400 leading-relaxed mb-8">
                 Founded on the belief that Africa deserves world-class technology, SMAT Concept
@@ -512,7 +459,7 @@ export default function Home() {
                   </div>
                 ))}
               </div>
-              <Link href="/about" className="inline-flex items-center gap-2 mt-8 font-bold text-sm" style={{ color: "#D4AF37" }}>
+              <Link href="/about/" className="inline-flex items-center gap-2 mt-8 font-bold text-sm" style={{ color: "#D4AF37" }}>
                 Learn our story <ArrowRight className="w-4 h-4" />
               </Link>
             </motion.div>
@@ -525,10 +472,10 @@ export default function Home() {
               className="grid grid-cols-2 gap-4"
             >
               {[
-                { icon: Award, value: "50+", label: "Projects Delivered", delay: 0 },
-                { icon: Users, value: "10+", label: "Industries Served", delay: 0.08 },
-                { icon: TrendingUp, value: "100%", label: "Delivery Rate", delay: 0.16 },
-                { icon: Star, value: "24/7", label: "Client Support", delay: 0.24 },
+                { icon: Award, value: "8", label: "Products Shipped", delay: 0 },
+                { icon: Users, value: "7", label: "Sectors Served", delay: 0.08 },
+                { icon: TrendingUp, value: "3", label: "Live Deployments", delay: 0.16 },
+                { icon: Star, value: "100%", label: "Built In-House", delay: 0.24 },
               ].map((stat) => {
                 const Icon = stat.icon;
                 return (
@@ -566,7 +513,7 @@ export default function Home() {
             >
               <div className="section-badge mb-6">Advanced Intelligence</div>
               <h2 className="font-display text-4xl md:text-5xl font-black text-white mb-6 leading-tight">
-                Decisions Driven by<br />
+                Decisions Driven by{" "}<br />
                 <span className="text-gold-gradient">Data & AI</span>
               </h2>
               <p className="text-gray-400 text-lg leading-relaxed mb-8">
@@ -581,7 +528,7 @@ export default function Home() {
                   </div>
                 ))}
               </div>
-              <Link href="/services/data-analysis" className="btn-gold inline-flex items-center gap-2 mt-8 px-7 py-3 rounded-full font-bold text-sm w-fit">
+              <Link href="/services/data-analysis/" className="btn-gold inline-flex items-center gap-2 mt-8 px-7 py-3 rounded-full font-bold text-sm w-fit">
                 See Data Services <ArrowRight className="w-4 h-4" />
               </Link>
             </motion.div>
@@ -651,7 +598,7 @@ export default function Home() {
             <div className="section-badge mx-auto mb-5">Our Leadership</div>
             <h2 className="font-display text-4xl md:text-5xl font-black text-white">
               Visionary People,
-              <span className="block text-gold-gradient mt-1">Bold Mission</span>
+              {" "}<span className="block text-gold-gradient mt-1">Bold Mission</span>
             </h2>
           </motion.div>
 
@@ -705,7 +652,7 @@ export default function Home() {
           </div>
 
           <div className="text-center mt-10">
-            <Link href="/about" className="btn-gold-outline inline-flex items-center gap-2 px-7 py-3 rounded-full font-bold">
+            <Link href="/about/" className="btn-gold-outline inline-flex items-center gap-2 px-7 py-3 rounded-full font-bold">
               Full About Page <ArrowRight className="w-4 h-4" />
             </Link>
           </div>
@@ -720,7 +667,7 @@ export default function Home() {
             <div className="section-badge mx-auto mb-5">Verified Trust</div>
             <h2 className="font-display text-4xl md:text-5xl font-black text-white">
               Real Impact for
-              <span className="block text-gold-gradient mt-1">Real Businesses</span>
+              {" "}<span className="block text-gold-gradient mt-1">Real Businesses</span>
             </h2>
           </motion.div>
 
@@ -787,7 +734,7 @@ export default function Home() {
           </div>
 
           <div className="text-center mt-10">
-            <Link href="/testimonials" className="btn-gold-outline inline-flex items-center gap-2 px-7 py-3 rounded-full font-bold">
+            <Link href="/testimonials/" className="btn-gold-outline inline-flex items-center gap-2 px-7 py-3 rounded-full font-bold">
               Read All Testimonials <ArrowRight className="w-4 h-4" />
             </Link>
           </div>
@@ -809,7 +756,7 @@ export default function Home() {
             <div className="relative z-10 p-8 sm:p-14 text-center">
               <div className="section-badge mx-auto mb-6">First consultation is free</div>
               <h2 className="font-display text-4xl sm:text-5xl font-black text-white mb-4 leading-tight">
-                Ready to Build Something<br />
+                Ready to Build Something{" "}<br />
                 <span className="text-gold-gradient">Extraordinary?</span>
               </h2>
               <p className="text-gray-400 text-lg mb-10 max-w-xl mx-auto leading-relaxed">
@@ -817,11 +764,11 @@ export default function Home() {
                 let&apos;s talk. No commitment required.
               </p>
               <div className="flex flex-col sm:flex-row gap-4 justify-center">
-                <Link href="/contact" className="btn-gold px-9 py-4 rounded-full font-bold text-lg inline-flex items-center justify-center gap-2">
+                <Link href="/contact/" className="btn-gold px-9 py-4 rounded-full font-bold text-lg inline-flex items-center justify-center gap-2">
                   Start a Conversation <ArrowRight className="w-5 h-5" />
                 </Link>
                 <a
-                  href="https://wa.me/2348101235007"
+                  href={whatsappLink()}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="btn-gold-outline px-9 py-4 rounded-full font-bold text-lg inline-flex items-center justify-center gap-2"
@@ -830,19 +777,21 @@ export default function Home() {
                 </a>
               </div>
               <div className="flex items-center justify-center gap-6 mt-8 text-sm text-gray-500">
-                <a href="tel:+2348101235007" className="flex items-center gap-1.5 hover:text-gray-300 transition-colors">
+                <a href={`tel:${COMPANY.phone}`} className="flex items-center gap-1.5 hover:text-gray-300 transition-colors">
                   <Phone className="w-4 h-4" style={{ color: "#D4AF37" }} />
-                  +234 810 123 5007
+                  {COMPANY.phoneDisplay}
                 </a>
-                <a href="mailto:smatconceptsolutions@gmail.com" className="flex items-center gap-1.5 hover:text-gray-300 transition-colors">
+                <a href={`mailto:${COMPANY.email}`} className="flex items-center gap-1.5 hover:text-gray-300 transition-colors">
                   <Mail className="w-4 h-4" style={{ color: "#D4AF37" }} />
-                  smatconceptsolutions@gmail.com
+                  {COMPANY.email}
                 </a>
               </div>
             </div>
           </motion.div>
         </div>
       </section>
+
+      </main>
 
       <Footer />
       <WhatsAppWidget />

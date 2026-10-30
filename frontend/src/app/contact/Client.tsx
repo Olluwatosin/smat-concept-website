@@ -1,7 +1,10 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { Mail, Phone, Send, Clock, CheckCircle, Star } from "lucide-react";
+import { Mail, Phone, Send, Clock, CheckCircle, Star, AlertCircle } from "lucide-react";
+import { COMPANY, whatsappLink } from "@/lib/company";
+import { SERVICES } from "@/lib/services";
+import { track } from "@/lib/analytics";
 import { useState } from "react";
 import TechHeader from "../components/TechHeader";
 import WhatsAppWidget from "../components/WhatsAppWidget";
@@ -23,10 +26,12 @@ export default function ContactPage() {
 
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSubmitted, setIsSubmitted] = useState(false);
+  const [error, setError] = useState<string | null>(null);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setIsSubmitting(true);
+    setError(null);
 
     try {
       const response = await fetch("https://api.web3forms.com/submit", {
@@ -45,14 +50,21 @@ export default function ContactPage() {
       const result = await response.json();
 
       if (result.success) {
+        track("Contact Form Submitted", {
+          service: formData.service || "unspecified",
+        });
         setIsSubmitted(true);
         setFormData({ name: "", email: "", phone: "", service: "", message: "" });
       } else {
         throw new Error(result.message || "Submission failed");
       }
-    } catch (error) {
-      console.error("Contact form error:", error);
-      alert("Error sending message. Please try again or contact us directly via WhatsApp.");
+    } catch (err) {
+      console.error("Contact form error:", err);
+      // Previously an alert() — a native modal on a page this polished reads as
+      // broken, and screen readers get no useful context from it.
+      setError(
+        "We could not send your message just now. Please try again, or reach us on WhatsApp and we will pick it up straight away."
+      );
     } finally {
       setIsSubmitting(false);
     }
@@ -65,6 +77,7 @@ export default function ContactPage() {
     >
       <TechHeader />
 
+      <main id="main">
       {/* Hero Section */}
       <section className="relative pt-32 pb-16 px-6 overflow-hidden">
         {/* Dot grid background */}
@@ -128,6 +141,11 @@ export default function ContactPage() {
               Fill in the form and our team will respond within 24 hours.
             </p>
 
+            <div aria-live="polite" className="sr-only">
+              {isSubmitted ? "Your message was sent successfully." : ""}
+              {error ?? ""}
+            </div>
+
             {isSubmitted ? (
               <motion.div
                 initial={{ opacity: 0, scale: 0.9 }}
@@ -156,14 +174,40 @@ export default function ContactPage() {
                 </button>
               </motion.div>
             ) : (
-              <form onSubmit={handleSubmit} className="space-y-5">
+              <form onSubmit={handleSubmit} className="space-y-5" noValidate={false}>
+                {error && (
+                  <div
+                    role="alert"
+                    className="flex items-start gap-3 rounded-lg p-4 text-sm"
+                    style={{
+                      background: "rgba(248,113,113,0.08)",
+                      border: "1px solid rgba(248,113,113,0.35)",
+                      color: "#FCA5A5",
+                    }}
+                  >
+                    <AlertCircle className="w-4 h-4 mt-0.5 flex-shrink-0" aria-hidden="true" />
+                    <span>
+                      {error}{" "}
+                      <a
+                        href={whatsappLink()}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        onClick={() => track("WhatsApp Clicked", { location: "form error" })}
+                        className="underline font-semibold"
+                      >
+                        Open WhatsApp
+                      </a>
+                    </span>
+                  </div>
+                )}
                 {/* Name + Email */}
                 <div className="grid md:grid-cols-2 gap-5">
                   <div>
-                    <label className="block text-sm font-medium text-gray-300 mb-1.5">
+                    <label htmlFor="contact-name" className="block text-sm font-medium text-gray-300 mb-1.5">
                       Full Name <span style={{ color: "#D4AF37" }}>*</span>
                     </label>
                     <input
+                      id="contact-name"
                       type="text"
                       name="name"
                       required
@@ -174,10 +218,11 @@ export default function ContactPage() {
                     />
                   </div>
                   <div>
-                    <label className="block text-sm font-medium text-gray-300 mb-1.5">
+                    <label htmlFor="contact-email" className="block text-sm font-medium text-gray-300 mb-1.5">
                       Email Address <span style={{ color: "#D4AF37" }}>*</span>
                     </label>
                     <input
+                      id="contact-email"
                       type="email"
                       name="email"
                       required
@@ -192,10 +237,11 @@ export default function ContactPage() {
                 {/* Phone + Service */}
                 <div className="grid md:grid-cols-2 gap-5">
                   <div>
-                    <label className="block text-sm font-medium text-gray-300 mb-1.5">
+                    <label htmlFor="contact-phone" className="block text-sm font-medium text-gray-300 mb-1.5">
                       Phone Number
                     </label>
                     <input
+                      id="contact-phone"
                       type="tel"
                       name="phone"
                       value={formData.phone}
@@ -205,10 +251,11 @@ export default function ContactPage() {
                     />
                   </div>
                   <div>
-                    <label className="block text-sm font-medium text-gray-300 mb-1.5">
+                    <label htmlFor="contact-service" className="block text-sm font-medium text-gray-300 mb-1.5">
                       Service Interest
                     </label>
                     <select
+                      id="contact-service"
                       name="service"
                       value={formData.service}
                       onChange={(e) => setFormData({ ...formData, service: e.target.value })}
@@ -218,23 +265,16 @@ export default function ContactPage() {
                       <option value="" className="bg-[#0F1629] text-gray-400">
                         Select a service
                       </option>
-                      <option value="Data Digitalization" className="bg-[#0F1629]">
-                        Data Digitalization
-                      </option>
-                      <option value="Smart Agriculture" className="bg-[#0F1629]">
-                        Smart Agriculture
-                      </option>
-                      <option value="Networking & Security" className="bg-[#0F1629]">
-                        Networking &amp; Security
-                      </option>
-                      <option value="IoT Solutions" className="bg-[#0F1629]">
-                        IoT Solutions
-                      </option>
-                      <option value="Energy Solutions" className="bg-[#0F1629]">
-                        Energy Solutions
-                      </option>
+                      {/* All eleven divisions, from the shared registry — the
+                          hardcoded list here covered only six, under names that
+                          did not match the service pages. */}
+                      {SERVICES.map((svc) => (
+                        <option key={svc.slug} value={svc.name} className="bg-[#0F1629]">
+                          {svc.name}
+                        </option>
+                      ))}
                       <option value="Custom Solution" className="bg-[#0F1629]">
-                        Custom Solution
+                        Something else
                       </option>
                     </select>
                   </div>
@@ -242,11 +282,12 @@ export default function ContactPage() {
 
                 {/* Message */}
                 <div>
-                  <label className="block text-sm font-medium text-gray-300 mb-1.5">
-                    Project Details <span style={{ color: "#D4AF37" }}>*</span>
+                  <label htmlFor="contact-message" className="block text-sm font-medium text-gray-300 mb-1.5">
+                      Project Details <span style={{ color: "#D4AF37" }}>*</span>
                   </label>
                   <textarea
-                    name="message"
+                    id="contact-message"
+                      name="message"
                     rows={5}
                     required
                     value={formData.message}
@@ -306,10 +347,10 @@ export default function ContactPage() {
                   <div>
                     <p className="text-xs text-gray-500 uppercase tracking-wide mb-0.5">Email</p>
                     <a
-                      href="mailto:smatconceptsolutions@gmail.com"
+                      href={`mailto:${COMPANY.email}`}
                       className="text-gray-200 hover:text-[#D4AF37] transition-colors text-sm"
                     >
-                      smatconceptsolutions@gmail.com
+                      {COMPANY.email}
                     </a>
                   </div>
                 </div>
@@ -328,10 +369,10 @@ export default function ContactPage() {
                   <div>
                     <p className="text-xs text-gray-500 uppercase tracking-wide mb-0.5">Phone</p>
                     <a
-                      href="tel:+2348101235007"
+                      href={`tel:${COMPANY.phone}`}
                       className="text-gray-200 hover:text-[#D4AF37] transition-colors text-sm"
                     >
-                      +234 810 123 5007
+                      {COMPANY.phoneDisplay}
                     </a>
                   </div>
                 </div>
@@ -352,12 +393,12 @@ export default function ContactPage() {
                   <div>
                     <p className="text-xs text-gray-500 uppercase tracking-wide mb-0.5">WhatsApp</p>
                     <a
-                      href="https://wa.me/2348101235007"
+                      href={whatsappLink()}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="text-gray-200 hover:text-[#25D366] transition-colors text-sm"
                     >
-                      +234 810 123 5007
+                      {COMPANY.phoneDisplay}
                     </a>
                   </div>
                 </div>
@@ -469,6 +510,8 @@ export default function ContactPage() {
           </motion.div>
         </div>
       </section>
+
+      </main>
 
       <Footer />
       <WhatsAppWidget />

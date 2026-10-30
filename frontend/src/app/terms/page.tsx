@@ -5,6 +5,7 @@ import type { Metadata } from "next";
 export const metadata: Metadata = {
   title: "Terms of Service",
   description: "Terms and conditions for using SMAT Concept services.",
+  alternates: { canonical: "/terms/" },
 };
 
 function Section({ title, children }: { title: string; children: React.ReactNode }) {
@@ -21,7 +22,7 @@ export default function TermsPage() {
     <div className="min-h-screen bg-[#080B16]">
       <TechHeader />
 
-      <main className="max-w-3xl mx-auto px-6 pt-32 pb-24">
+      <main id="main" className="max-w-3xl mx-auto px-6 pt-32 pb-24">
         <div className="mb-12">
           <div className="section-badge mb-6">Legal</div>
           <h1 className="font-display text-4xl font-black text-white mb-3">Terms of Service</h1>
