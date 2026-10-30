@@ -23,6 +23,7 @@ const ARTICLE_SLUGS = [
 
 const ROUTES = [
   "/", "/services/", "/about/", "/portfolio/", "/portfolio/veriflow/",
+  "/areas/ado-ekiti/",
   "/pricing/", "/contact/", "/faq/", "/blog/", "/testimonials/",
   "/goodwill/", "/privacy/", "/terms/",
   ...SERVICE_SLUGS.map((s) => `/services/${s}/`),
@@ -142,6 +143,22 @@ test("the FAQ page emits FAQPage schema", async ({ page }) => {
 
   expect(faq, "FAQPage block").toBeTruthy();
   expect(faq!.mainEntity!.length).toBeGreaterThanOrEqual(10);
+});
+
+test("the organisation is marked up as a LocalBusiness with an address", async ({ page }) => {
+  await page.goto("/");
+  const blocks = await jsonLd(page);
+  const org = blocks
+    .flatMap((b) => (Array.isArray(b) ? b : [b]))
+    .find((b) => (b as { "@id"?: string })?.["@id"]?.endsWith("#organization")) as
+    | { "@type"?: string; address?: { streetAddress?: string; addressLocality?: string } }
+    | undefined;
+
+  expect(org, "organization node").toBeTruthy();
+  // Falls back to plain Organization when no address is configured.
+  expect(org!["@type"]).toBe("LocalBusiness");
+  expect(org!.address?.streetAddress).toBeTruthy();
+  expect(org!.address?.addressLocality).toBeTruthy();
 });
 
 test("service pages emit Service schema", async ({ page }) => {

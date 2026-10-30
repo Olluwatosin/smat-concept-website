@@ -18,19 +18,19 @@ export const COMPANY = {
   phoneDisplay: "+234 810 123 5007",
   whatsapp: "2348101235007",
 
-  /**
-   * TODO(owner): replace with the registered business address.
-   * `streetAddress` and `postalCode` are the only missing pieces — once they are
-   * filled in, `hasAddress` flips to true and LocalBusiness schema, the footer
-   * NAP block and the contact page address all populate automatically.
-   */
   address: {
-    streetAddress: "",
-    addressLocality: "",
-    addressRegion: "",
+    streetAddress: "No. 5 Uta Eku Street, Odo Ado",
+    addressLocality: "Ado Ekiti",
+    addressRegion: "Ekiti State",
+    // Left blank deliberately — supply the real postcode rather than guessing;
+    // the schema omits the field entirely when it is empty.
     postalCode: "",
     addressCountry: "NG",
   },
+
+  /** The town the on-site divisions (CCTV, solar, networking) work out of. */
+  primaryCity: "Ado Ekiti",
+  primaryRegion: "Ekiti State",
 
   /** TODO(owner): RC number from CAC registration — renders in the footer when set. */
   registrationNumber: "",

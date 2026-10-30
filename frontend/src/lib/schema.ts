@@ -42,7 +42,19 @@ export const organizationSchema = () => ({
   telephone: COMPANY.phone,
   description:
     "AI workspace apps, data analysis, web development, smart farming, home automation, CCTV and IoT — built for African businesses.",
-  areaServed: { "@type": "Country", name: "Nigeria" },
+  /*
+    On-site divisions (CCTV, solar, networking) work out of Ado Ekiti; the
+    software divisions are delivered remotely nationwide. Listing the city and
+    state alongside the country is what connects the business to "near me"
+    searches rather than only national ones.
+  */
+  areaServed: hasAddress
+    ? [
+        { "@type": "City", name: COMPANY.primaryCity },
+        { "@type": "State", name: COMPANY.primaryRegion },
+        { "@type": "Country", name: "Nigeria" },
+      ]
+    : { "@type": "Country", name: "Nigeria" },
   ...(postalAddress ? { address: postalAddress } : {}),
   ...(hasAddress
     ? {

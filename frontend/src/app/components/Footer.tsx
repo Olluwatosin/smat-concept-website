@@ -55,6 +55,7 @@ const company = [
   { label: "Goodwill", href: "/goodwill/" },
   { label: "FAQ", href: "/faq/" },
   { label: "Contact", href: "/contact/" },
+  { label: "Ado Ekiti", href: "/areas/ado-ekiti/" },
 ];
 
 const legal = [

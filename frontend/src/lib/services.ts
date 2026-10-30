@@ -29,6 +29,12 @@ export type Service = {
   basePrice: number;
   /** Shown first on the home grid and the hub page. */
   featured?: boolean;
+  /**
+   * Requires someone physically on site (cabling, mounting, panels, sensors).
+   * These are the divisions local search actually matters for — the software
+   * divisions are delivered remotely nationwide.
+   */
+  onSite?: boolean;
 };
 
 export const SERVICES: Service[] = [
@@ -106,6 +112,7 @@ export const SERVICES: Service[] = [
       "AI crop monitoring",
     ],
     basePrice: 300000,
+    onSite: true,
   },
   {
     slug: "home-automation",
@@ -120,6 +127,7 @@ export const SERVICES: Service[] = [
       "Smart gate & lighting",
     ],
     basePrice: 250000,
+    onSite: true,
   },
   {
     slug: "document-digitalization",
@@ -134,6 +142,7 @@ export const SERVICES: Service[] = [
       "Full-text search",
     ],
     basePrice: 100000,
+    onSite: true,
   },
   {
     slug: "digital-training",
@@ -162,6 +171,7 @@ export const SERVICES: Service[] = [
       "24/7 monitoring",
     ],
     basePrice: 200000,
+    onSite: true,
   },
   {
     slug: "energy",
@@ -176,6 +186,7 @@ export const SERVICES: Service[] = [
       "Energy dashboards",
     ],
     basePrice: 180000,
+    onSite: true,
   },
   {
     slug: "iot",
@@ -190,6 +201,7 @@ export const SERVICES: Service[] = [
       "Real-time monitoring platforms",
     ],
     basePrice: 350000,
+    onSite: true,
   },
 ];
 

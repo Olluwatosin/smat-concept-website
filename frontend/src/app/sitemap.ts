@@ -21,6 +21,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: url("/"), changeFrequency: "weekly", priority: 1.0 },
     { url: url("/services/"), changeFrequency: "monthly", priority: 0.9 },
     { url: url("/contact/"), changeFrequency: "monthly", priority: 0.9 },
+    { url: url("/areas/ado-ekiti/"), changeFrequency: "monthly", priority: 0.8 },
     { url: url("/portfolio/"), changeFrequency: "weekly", priority: 0.8 },
     { url: url("/portfolio/veriflow/"), changeFrequency: "monthly", priority: 0.8 },
     { url: url("/about/"), changeFrequency: "monthly", priority: 0.8 },
