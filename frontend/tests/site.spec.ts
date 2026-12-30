@@ -271,8 +271,7 @@ test("the contact form reports errors inline, never via alert()", async ({ page 
 });
 
 test.describe("accessibility", () => {
-  // One page per template.
-  for (const route of ["/", "/services/", "/contact/", "/blog/iot-agriculture-nigeria/", "/pricing/"]) {
+  for (const route of ROUTES) {
     test(`${route} has no WCAG A/AA violations`, async ({ page }) => {
       await page.goto(route);
       await page.waitForLoadState("networkidle");
@@ -286,5 +285,112 @@ test.describe("accessibility", () => {
       );
       expect(summary, `${route} axe violations`).toEqual([]);
     });
+  }
+});
+
+/* ── December 2026 audit ─────────────────────────────────────── */
+
+test("enquiry links carry the visitor's choices into the form", async ({ page }) => {
+  await page.goto("/pricing/");
+  const card = page.getByRole("button", { name: /Business Efficiency/ });
+  await expect(card).toHaveAttribute("aria-pressed", "false");
+  // Hydration: retry until the click registers.
+  await expect(async () => {
+    await card.focus();
+    await page.keyboard.press("Enter");
+    await expect(card).toHaveAttribute("aria-pressed", "true", { timeout: 500 });
+  }).toPass();
+  await page.getByRole("link", { name: /personalised quote/i }).click();
+  await expect(page.getByLabel(/project details/i)).toHaveValue(/Business Efficiency/);
+
+});
+
+test("the price estimate carries into the form", async ({ page }) => {
+  await page.goto("/pricing/");
+  const calculate = page.getByRole("button", { name: /calculate/i });
+  // Enabled only once React has seen the selection, i.e. after hydration.
+  await expect(async () => {
+    await page.getByLabel(/^Service/).selectOption("");
+    await page.getByLabel(/^Service/).selectOption("energy");
+    await expect(calculate).toBeEnabled({ timeout: 500 });
+  }).toPass();
+  await page.getByLabel(/project scale/i).selectOption("medium");
+  await calculate.click();
+  await page.getByRole("link", { name: /exact quote/i }).click();
+  await expect(page.getByLabel(/service interest/i)).toHaveValue("Energy Solutions");
+  await expect(page.getByLabel(/project details/i)).toHaveValue(/medium/);
+});
+
+test("unknown enquiry parameters are ignored", async ({ page }) => {
+  await page.goto("/contact/?interest=constructor,evil&service=nope&scale=toString");
+  await page.waitForLoadState("networkidle");
+  await expect(page.getByLabel(/project details/i)).toHaveValue("");
+  await expect(page.getByLabel(/service interest/i)).toHaveValue("");
+});
+
+test("the contact form rejects blanks and sends trimmed values", async ({ page }) => {
+  const sent: Record<string, unknown>[] = [];
+  await page.route("**/api.web3forms.com/**", (route) => {
+    sent.push(route.request().postDataJSON());
+    return route.fulfill({ json: { success: true } });
+  });
+  await page.goto("/contact/");
+  await page.waitForLoadState("networkidle");
+
+  await page.getByLabel(/full name/i).fill("   ");
+  await page.getByLabel(/email address/i).fill("test@example.com");
+  await page.getByLabel(/project details/i).fill("  ");
+  await page.getByRole("button", { name: /send message/i }).click();
+  await expect(page.locator("form").getByRole("alert")).toContainText(/enter your name/i);
+  expect(sent).toHaveLength(0);
+
+  await page.getByLabel(/full name/i).fill(" Ada ");
+  await page.getByLabel(/project details/i).fill(" CCTV for a shop ");
+  await page.getByRole("button", { name: /send message/i }).click();
+  await expect(page.getByRole("heading", { name: /message sent/i })).toBeVisible();
+  expect(sent[0]).toMatchObject({ name: "Ada", message: "CCTV for a shop", botcheck: false });
+});
+
+test("no page scrolls sideways on a 320px phone", async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 640 });
+  for (const route of ["/", "/contact/", "/pricing/", "/testimonials/", "/portfolio/", "/about/"]) {
+    await page.goto(route);
+    const width = await page.evaluate(() => document.documentElement.scrollWidth);
+    expect(width, `${route} scroll width`).toBeLessThanOrEqual(320);
+  }
+});
+
+test("Tab stays inside the open mobile menu", async ({ page }) => {
+  test.skip(test.info().project.name === "desktop", "mobile only");
+  await page.goto("/");
+  await page.getByRole("button", { name: "Open menu" }).click();
+  await expect(page.locator("#mobile-menu")).toBeVisible();
+  for (let i = 0; i < 40; i++) {
+    await page.keyboard.press(i % 7 === 6 ? "Shift+Tab" : "Tab");
+    expect(
+      await page.evaluate(() => !!document.activeElement?.closest("#mobile-menu, header"))
+    ).toBe(true);
+  }
+  await page.keyboard.press("Escape");
+  await expect(page.getByRole("button", { name: "Open menu" })).toBeFocused();
+});
+
+test.describe("without JavaScript", () => {
+  test.use({ javaScriptEnabled: false });
+  test("scroll-animated content is visible", async ({ page }) => {
+    await page.goto("/", { waitUntil: "domcontentloaded" });
+    await expect(page.getByText("Discovery Call")).toHaveCSS("opacity", "1");
+    const hidden = await page.locator('main [style*="opacity:0"]').evaluateAll(
+      (nodes) => nodes.filter((n) => getComputedStyle(n).opacity === "0").length
+    );
+    expect(hidden).toBe(0);
+  });
+});
+
+test("only approved testimonials are published, with no self-awarded ratings", async ({ request }) => {
+  for (const route of ["/", "/testimonials/"]) {
+    const html = await (await request.get(route)).text();
+    expect(html).toContain("TheRecord Consults");
+    expect(html).not.toMatch(/Folat|Damzz|reviewRating/);
   }
 });

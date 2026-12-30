@@ -153,22 +153,3 @@ export const articleSchema = (article: Article) => ({
   articleSection: article.category,
   image: abs("/og.jpg"),
 });
-
-export const reviewSchema = (
-  reviews: { body: string; author: string; company: string }[]
-) => ({
-  "@context": "https://schema.org",
-  "@type": "Organization",
-  "@id": `${SITE_URL}/#organization`,
-  review: reviews.map((r) => ({
-    "@type": "Review",
-    reviewBody: r.body,
-    author: { "@type": "Organization", name: r.company },
-    reviewRating: {
-      "@type": "Rating",
-      ratingValue: 5,
-      bestRating: 5,
-      worstRating: 1,
-    },
-  })),
-});

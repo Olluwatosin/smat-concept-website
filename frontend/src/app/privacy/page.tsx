@@ -26,7 +26,7 @@ export default function PrivacyPage() {
         <div className="mb-12">
           <div className="section-badge mb-6">Legal</div>
           <h1 className="font-display text-4xl font-black text-white mb-3">Privacy Policy</h1>
-          <p className="text-gray-500 text-sm">Last updated: May 2025</p>
+          <p className="text-gray-500 text-sm">Last updated: December 2026</p>
         </div>
 
         <div className="glass-card rounded-2xl p-8 md:p-12">
@@ -39,10 +39,9 @@ export default function PrivacyPage() {
             <ul className="list-disc list-inside space-y-1 ml-2">
               <li>Fill out our contact form (name, email, phone, message)</li>
               <li>Send us an email or WhatsApp message</li>
-              <li>Subscribe to our newsletter (if applicable)</li>
               <li>Engage us for a project</li>
             </ul>
-            <p>We also automatically collect basic usage data (pages visited, time on site) through standard web analytics if integrated. We do not collect sensitive personal data.</p>
+            <p>We also automatically collect basic usage data (pages visited, time on site) through privacy-friendly, cookie-free analytics. We also count actions such as submitting the contact form, tapping WhatsApp, or using the price calculator, without recording who you are. We do not collect sensitive personal data.</p>
           </Section>
 
           <Section title="3. How We Use Your Information">
@@ -85,7 +84,7 @@ export default function PrivacyPage() {
             <ul className="list-disc list-inside space-y-1 ml-2">
               <li><strong className="text-white">Web3Forms</strong> — contact form processing</li>
               <li><strong className="text-white">Vercel</strong> — website hosting</li>
-              <li><strong className="text-white">Google Fonts</strong> — typography delivery</li>
+              <li><strong className="text-white">Plausible Analytics</strong> and <strong className="text-white">Vercel Web Analytics</strong> — cookie-free visitor statistics</li>
             </ul>
             <p>Each of these services has their own privacy policies and data handling practices.</p>
           </Section>

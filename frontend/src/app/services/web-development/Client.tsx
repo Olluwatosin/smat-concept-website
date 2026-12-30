@@ -7,6 +7,7 @@ import TechHeader from "../../components/TechHeader";
 import WhatsAppWidget from "../../components/WhatsAppWidget";
 import Footer from "../../components/Footer";
 import Link from "next/link";
+import { COMPANY } from "@/lib/company";
 
 const fadeUp = {
   initial: { opacity: 0, y: 24 },
@@ -34,7 +35,7 @@ const steps = [
 ];
 
 const benefits = [
-  { icon: Rocket, title: "Blazing Performance", desc: "Sub-2s load times, 90+ Lighthouse scores, and Core Web Vitals that drive search ranking and conversions." },
+  { icon: Rocket, title: "Blazing Performance", desc: "Built and tested against Google's Core Web Vitals, so pages stay quick on real phones and networks." },
   { icon: DollarSign, title: "Revenue-Optimised", desc: "Every design decision is tied to conversion — from CTAs to checkout flow to mobile UX." },
   { icon: Shield, title: "Secure & Scalable", desc: "Built on battle-tested infrastructure with authentication, rate limiting, and auto-scaling from day one." },
 ];
@@ -65,7 +66,7 @@ export default function WebDevelopmentPage() {
               We craft high-performance web applications that look stunning, load instantly, and convert visitors into paying customers.
             </motion.p>
             <motion.div {...fadeUp} transition={{ delay: 0.3, duration: 0.55 }} className="flex flex-wrap justify-center gap-4">
-              <Link href="/contact" className="btn-gold px-7 py-3 rounded-lg font-semibold flex items-center gap-2">
+              <Link href="/contact/?service=web-development" className="btn-gold px-7 py-3 rounded-lg font-semibold flex items-center gap-2">
                 Get a Quote <ArrowRight size={16} />
               </Link>
               <a href="https://wa.me/2348101235007" target="_blank" rel="noopener noreferrer" className="btn-gold-outline px-7 py-3 rounded-lg font-semibold flex items-center gap-2">
@@ -83,7 +84,7 @@ export default function WebDevelopmentPage() {
               SMAT Concept delivers end-to-end web development — from pixel-perfect frontends to robust backend systems. We don't use cookie-cutter themes; every project is architected for your specific business model, audience, and growth targets.
             </motion.p>
             <motion.p {...fadeUp} transition={{ delay: 0.2 }}>
-              Whether you need a corporate website, a multi-vendor e-commerce platform, an internal tool, or a customer-facing SaaS product, we have the full-stack capability to bring it to production — fast. Our clients include fintech companies, retailers, logistics firms, and government agencies across West Africa.
+              Whether you need a corporate website, a multi-vendor e-commerce platform, an internal tool, or a customer-facing SaaS product, we have the full-stack capability to bring it to production — fast. Our own platforms cover education, retail, hospitality, property, and government services.
             </motion.p>
           </div>
         </section>
@@ -140,7 +141,7 @@ export default function WebDevelopmentPage() {
             Tell us about your project and we'll scope it, price it, and get to work — usually within the week.
           </motion.p>
           <motion.div {...fadeUp} transition={{ delay: 0.2 }} className="flex flex-wrap justify-center gap-4">
-            <Link href="/contact" className="btn-gold px-8 py-3 rounded-lg font-semibold flex items-center gap-2">
+            <Link href="/contact/?service=web-development" className="btn-gold px-8 py-3 rounded-lg font-semibold flex items-center gap-2">
               Get a Quote <ArrowRight size={16} />
             </Link>
             <a href="https://wa.me/2348101235007" target="_blank" rel="noopener noreferrer" className="btn-gold-outline px-8 py-3 rounded-lg font-semibold flex items-center gap-2">
@@ -148,7 +149,7 @@ export default function WebDevelopmentPage() {
             </a>
           </motion.div>
           <motion.p {...fadeUp} transition={{ delay: 0.3 }} className="mt-6 text-sm text-gray-500">
-            Or email us at <span style={{ color: "#D4AF37" }}>hello@smatconcept.com.ng</span>
+            Or email us at <a href={`mailto:${COMPANY.email}`} className="underline" style={{ color: "#D4AF37" }}>{COMPANY.email}</a>
           </motion.p>
         </section>
         </main>

@@ -40,7 +40,7 @@ export default function ServiceCalculator() {
   };
 
   return (
-    <section id="calculator" className="py-24 section-divider">
+    <section id="calculator" className="relative py-24 section-divider">
       <div className="absolute inset-0 dot-grid opacity-10 pointer-events-none" />
       <div className="max-w-3xl mx-auto px-6 relative">
         <motion.div
@@ -122,6 +122,7 @@ export default function ServiceCalculator() {
             Calculate Estimate
           </motion.button>
 
+          <div role="status">
           <AnimatePresence>
             {estimate > 0 && (
               <motion.div
@@ -142,7 +143,7 @@ export default function ServiceCalculator() {
                   integrations, site conditions and how much already exists.
                 </p>
                 <Link
-                  href="/contact/"
+                  href={`/contact/?service=${selectedService}&scale=${projectSize}`}
                   className="btn-gold-outline inline-flex items-center gap-2 px-6 py-2.5 rounded-xl font-semibold text-sm"
                 >
                   Get an exact quote <ArrowRight className="w-4 h-4" aria-hidden="true" />
@@ -150,6 +151,7 @@ export default function ServiceCalculator() {
               </motion.div>
             )}
           </AnimatePresence>
+          </div>
 
           {!estimate && (
             <p className="text-center text-xs text-gray-600">

@@ -22,7 +22,7 @@ const solutionBuilders = [
     id: "enterprise",
     title: "Enterprise Ecosystems",
     desc: "Bespoke internal platforms for large-scale operations.",
-    features: ["Multi-department sync", "Advanced AI automation", "SLA-backed infrastructure"],
+    features: ["Multi-department sync", "Advanced AI automation", "Agreed support terms"],
     icon: Database
   },
   {
@@ -36,7 +36,7 @@ const solutionBuilders = [
     id: "security",
     title: "Security & Infrastructure",
     desc: "Hardening your digital perimeter and network backbone.",
-    features: ["24/7 SOC monitoring", "Biometric access", "Disaster recovery"],
+    features: ["Network monitoring setup", "Biometric access", "Backup planning"],
     icon: Shield
   }
 ];
@@ -133,41 +133,43 @@ export default function PricingPage() {
 
               <div className="grid md:grid-cols-3 gap-6 mb-16">
                 {solutionBuilders.map((item) => (
-                  <motion.div
+                  <motion.button
+                    type="button"
                     key={item.id}
+                    aria-pressed={selectedNeeds.includes(item.id)}
                     whileHover={{ scale: 1.02 }}
                     onClick={() => toggleNeed(item.id)}
-                    className={`glass-card rounded-3xl p-8 cursor-pointer transition-all duration-500 relative overflow-hidden group ${
+                    className={`glass-card rounded-3xl p-8 text-left cursor-pointer transition-all duration-500 relative overflow-hidden group ${
                       selectedNeeds.includes(item.id) ? "border-gold" : "border-white/5"
                     }`}
                     style={selectedNeeds.includes(item.id) ? { borderColor: '#D4AF37', boxShadow: '0 0 40px rgba(212,175,55,0.1)' } : {}}
                   >
-                    <div className={`w-14 h-14 rounded-2xl flex items-center justify-center mb-6 transition-colors ${
+                    <span className={`w-14 h-14 rounded-2xl flex items-center justify-center mb-6 transition-colors ${
                       selectedNeeds.includes(item.id) ? "bg-gold text-navy-dark" : "bg-navy-light text-gold"
                     }`}>
                       <item.icon size={28} />
-                    </div>
-                    <h3 className="text-xl font-bold text-white mb-3">{item.title}</h3>
-                    <p className="text-gray-400 text-sm mb-6 leading-relaxed">{item.desc}</p>
-                    <ul className="space-y-3">
+                    </span>
+                    <span className="block text-xl font-bold text-white mb-3">{item.title}</span>
+                    <span className="block text-gray-400 text-sm mb-6 leading-relaxed">{item.desc}</span>
+                    <span className="block space-y-3">
                       {item.features.map(f => (
-                        <li key={f} className="flex items-center gap-2 text-xs text-gray-300">
+                        <span key={f} className="flex items-center gap-2 text-xs text-gray-300">
                           <CheckCircle size={14} className="text-gold" /> {f}
-                        </li>
+                        </span>
                       ))}
-                    </ul>
+                    </span>
                     {selectedNeeds.includes(item.id) && (
-                      <motion.div initial={{ scale: 0 }} animate={{ scale: 1 }} className="absolute top-4 right-4">
+                      <motion.span initial={{ scale: 0 }} animate={{ scale: 1 }} className="absolute top-4 right-4">
                         <Star className="text-gold fill-gold" size={20} />
-                      </motion.div>
+                      </motion.span>
                     )}
-                  </motion.div>
+                  </motion.button>
                 ))}
               </div>
 
               <div className="text-center">
                 <Link 
-                  href={`/contact?interest=${selectedNeeds.join(",")}`}
+                  href={selectedNeeds.length ? `/contact/?interest=${selectedNeeds.join(",")}` : "/contact/"}
                   className="btn-gold px-12 py-5 rounded-full font-black text-lg inline-flex items-center gap-3 group"
                 >
                   Request Your Personalised Quote <ArrowRight className="group-hover:translate-x-2 transition-transform" />
@@ -193,7 +195,7 @@ export default function PricingPage() {
                 <div className="space-y-6">
                   {[
                     { title: "Individually Scoped", desc: "Every project is priced fairly based on the actual complexity and hours required." },
-                    { title: "Phase-Based Payments", desc: "We use milestone-based billing to ensure you only pay for delivered value." },
+                    { title: "Phase-Based Payments", desc: "Typically 50% upfront and 50% on delivery. Larger projects can be split into milestones." },
                     { title: "Scale as You Grow", desc: "Start with essential features and expand your system as your business requirements evolve." }
                   ].map(item => (
                     <div key={item.title} className="flex gap-4">
@@ -228,7 +230,7 @@ export default function PricingPage() {
                 <p className="text-gray-400 mb-10 text-lg">
                   Schedule a discovery call. We'll listen to your needs and provide a clear, honest roadmap for your technology transformation.
                 </p>
-                <Link href="/contact" className="btn-gold-outline px-10 py-4 rounded-full font-bold text-lg inline-flex items-center gap-2">
+                <Link href="/contact/" className="btn-gold-outline px-10 py-4 rounded-full font-bold text-lg inline-flex items-center gap-2">
                    Book My Discovery Call <MessageCircle size={20} />
                 </Link>
              </div>

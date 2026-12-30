@@ -59,7 +59,7 @@ export default function DataAnalysisPage() {
                 We help African businesses unlock the hidden stories in their data, providing the clarity needed to dominate their industry.
               </p>
               <div className="flex flex-wrap gap-4">
-                <Link href="/contact" className="btn-gold px-8 py-4 rounded-full font-bold flex items-center gap-2">
+                <Link href="/contact/?service=data-analysis" className="btn-gold px-8 py-4 rounded-full font-bold flex items-center gap-2">
                   Get an Expert Audit <ArrowRight size={18} />
                 </Link>
               </div>
@@ -112,15 +112,15 @@ export default function DataAnalysisPage() {
                   In today's fast-paced digital economy, data is your most valuable asset—but only if you can interpret it. SMAT Concept provides the technical bridge between raw numbers and profitable decisions.
                 </p>
                 <p>
-                  Our data analysts combine deep statistical expertise with business acumen to deliver reports and dashboards that aren't just beautiful, but are fundamentally actionable. We've helped retailers optimize inventory, logistics firms reduce fuel waste, and CEOs sleep better at night.
+                  Our data analysts combine deep statistical expertise with business acumen to deliver reports and dashboards that aren't just beautiful, but are fundamentally actionable. For TheRecord Consults, that turned weekly case reviews from hours into minutes.
                 </p>
               </div>
             </motion.div>
             <motion.div {...fadeUp} transition={{ delay: 0.2 }} className="glass-card rounded-3xl p-8 relative overflow-hidden aspect-video flex items-center justify-center">
                <LineChart size={120} className="text-gold/20 absolute -bottom-10 -right-10" />
                <div className="text-center relative z-10">
-                  <div className="text-6xl font-black text-gold-gradient mb-2">Significant</div>
-                  <p className="text-sm font-bold text-gray-500 uppercase tracking-widest">Revenue Improvement Potential Identified</p>
+                  <div className="text-6xl font-black text-gold-gradient mb-2">Clarity</div>
+                  <p className="text-sm font-bold text-gray-500 uppercase tracking-widest">From raw records to clear decisions</p>
                </div>
             </motion.div>
           </div>
@@ -173,7 +173,7 @@ export default function DataAnalysisPage() {
                 Schedule a free 30-minute consultation with one of our senior data experts. We'll show you exactly how data can transform your operations.
               </p>
               <div className="flex flex-wrap justify-center gap-4">
-                <Link href="/contact" className="btn-gold px-10 py-4 rounded-full font-bold flex items-center gap-2">
+                <Link href="/contact/?service=data-analysis" className="btn-gold px-10 py-4 rounded-full font-bold flex items-center gap-2">
                   Book My Audit <ArrowRight size={18} />
                 </Link>
               </div>

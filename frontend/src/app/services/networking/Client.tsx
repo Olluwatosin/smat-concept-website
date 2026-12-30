@@ -7,6 +7,7 @@ import TechHeader from "../../components/TechHeader";
 import WhatsAppWidget from "../../components/WhatsAppWidget";
 import Footer from "../../components/Footer";
 import Link from "next/link";
+import { COMPANY } from "@/lib/company";
 
 const fadeUp = {
   initial: { opacity: 0, y: 24 },
@@ -21,7 +22,7 @@ const features = [
   "CCTV system installation & IP camera setup",
   "VPN solutions for remote access & site links",
   "Penetration testing & vulnerability assessments",
-  "24/7 network monitoring & threat alerting",
+  "Network monitoring & threat alerting",
   "Full network documentation & topology maps",
   "Staff cybersecurity awareness training",
 ];
@@ -30,13 +31,13 @@ const steps = [
   { num: "01", title: "Security Audit", desc: "We assess your current network topology, existing hardware, open ports, and threat exposure to identify all vulnerabilities." },
   { num: "02", title: "Architecture Design", desc: "A hardened network architecture is designed — segmented VLANs, DMZ zones, firewall rulesets, and CCTV coverage maps." },
   { num: "03", title: "Implementation", desc: "Professional installation of all hardware and software. Every device is documented, labelled, and configured to best practices." },
-  { num: "04", title: "Monitor & Maintain", desc: "Ongoing 24/7 monitoring, monthly health reports, and rapid incident response — your network never sleeps and neither do we." },
+  { num: "04", title: "Monitor & Maintain", desc: "Monitoring and alerting set up on your network, with regular health reports and maintenance visits." },
 ];
 
 const benefits = [
   { icon: Eye, title: "Total Visibility", desc: "Real-time dashboards show every connected device, traffic pattern, and security event across your entire network." },
   { icon: AlertTriangle, title: "Proactive Threat Defence", desc: "AI-assisted intrusion detection flags anomalies before they become breaches — not after." },
-  { icon: Zap, title: "Zero-Downtime Design", desc: "Redundant links, failover routing, and load balancing mean your business stays online even when components fail." },
+  { icon: Zap, title: "Built for Uptime", desc: "Redundant links, failover routing, and load balancing help keep your business online when components fail." },
 ];
 
 export default function NetworkingPage() {
@@ -62,10 +63,10 @@ export default function NetworkingPage() {
               {" "}<br /><span className="text-white">Protection</span>
             </motion.h1>
             <motion.p {...fadeUp} transition={{ delay: 0.2, duration: 0.55 }} className="text-lg text-gray-400 max-w-2xl mx-auto mb-8">
-              We design, install, and manage secure network infrastructures that keep your business data, operations, and people protected around the clock.
+              We design, install, and manage secure network infrastructures that keep your business data, operations, and people protected.
             </motion.p>
             <motion.div {...fadeUp} transition={{ delay: 0.3, duration: 0.55 }} className="flex flex-wrap justify-center gap-4">
-              <Link href="/contact" className="btn-gold px-7 py-3 rounded-lg font-semibold flex items-center gap-2">
+              <Link href="/contact/?service=networking" className="btn-gold px-7 py-3 rounded-lg font-semibold flex items-center gap-2">
                 Get a Quote <ArrowRight size={16} />
               </Link>
               <a href="https://wa.me/2348101235007" target="_blank" rel="noopener noreferrer" className="btn-gold-outline px-7 py-3 rounded-lg font-semibold flex items-center gap-2">
@@ -83,7 +84,7 @@ export default function NetworkingPage() {
               SMAT Concept's Networking & Security service delivers end-to-end infrastructure protection for businesses of all sizes. From structured LAN cabling and enterprise Wi-Fi to next-generation firewalls, VPNs, and CCTV systems — we build the secure digital spine your operations run on. We work with Cisco, Fortinet, Ubiquiti, Mikrotik, and Hikvision ecosystems.
             </motion.p>
             <motion.p {...fadeUp} transition={{ delay: 0.2 }}>
-              Whether you're a bank protecting customer data, a manufacturing plant securing OT networks, or an SME setting up your first proper IT infrastructure, our certified network engineers design and deliver solutions that meet international security standards — including NDPR, ISO 27001, and PCI-DSS compliance frameworks.
+              Whether you're a bank protecting customer data, a manufacturing plant securing OT networks, or an SME setting up your first proper IT infrastructure, our engineers design around recognised security good practice and your data-protection obligations under Nigerian law.
             </motion.p>
           </div>
         </section>
@@ -140,7 +141,7 @@ export default function NetworkingPage() {
             Start with a free security assessment. We'll identify your vulnerabilities and give you a clear remediation plan.
           </motion.p>
           <motion.div {...fadeUp} transition={{ delay: 0.2 }} className="flex flex-wrap justify-center gap-4">
-            <Link href="/contact" className="btn-gold px-8 py-3 rounded-lg font-semibold flex items-center gap-2">
+            <Link href="/contact/?service=networking" className="btn-gold px-8 py-3 rounded-lg font-semibold flex items-center gap-2">
               Get a Quote <ArrowRight size={16} />
             </Link>
             <a href="https://wa.me/2348101235007" target="_blank" rel="noopener noreferrer" className="btn-gold-outline px-8 py-3 rounded-lg font-semibold flex items-center gap-2">
@@ -148,7 +149,7 @@ export default function NetworkingPage() {
             </a>
           </motion.div>
           <motion.p {...fadeUp} transition={{ delay: 0.3 }} className="mt-6 text-sm text-gray-500">
-            Or email us at <span style={{ color: "#D4AF37" }}>hello@smatconcept.com.ng</span>
+            Or email us at <a href={`mailto:${COMPANY.email}`} className="underline" style={{ color: "#D4AF37" }}>{COMPANY.email}</a>
           </motion.p>
         </section>
         </main>

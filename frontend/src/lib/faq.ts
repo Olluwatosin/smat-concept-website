@@ -29,8 +29,8 @@ export const faqs = [
     category: "Pricing & Payments",
     items: [
       {
-        q: "Why don't you list prices on the website?",
-        a: "Every client's needs are different. A startup needs something different than an enterprise — and charging everyone the same flat rate would be unfair in either direction. We scope each project individually and give you a detailed breakdown before any commitment.",
+        q: "How much does a project cost?",
+        a: "Projects start from ₦80,000, and the calculator on our Pricing page gives a typical range for each service. Those are planning figures: we scope each project individually and give you a detailed breakdown before any commitment.",
       },
       {
         q: "What payment methods do you accept?",
@@ -38,7 +38,7 @@ export const faqs = [
       },
       {
         q: "Do you offer retainer or ongoing support plans?",
-        a: "Yes. Many clients retain us for monthly maintenance, feature additions, data analysis reports, or ongoing IT support. Retainer rates are discussed at the end of the initial project.",
+        a: "Yes. We offer retainers for monthly maintenance, feature additions, data analysis reports, or ongoing IT support. Retainer rates are discussed at the end of the initial project.",
       },
     ],
   },
@@ -51,11 +51,11 @@ export const faqs = [
       },
       {
         q: "Do you only serve Nigerian companies?",
-        a: "No. We work with clients across West Africa and internationally. Our physical installation services (IoT, home automation, networking) are focused on Nigeria, but software development, data analysis, and AI workspace projects are delivered remotely worldwide.",
+        a: "No. Our physical installation services (IoT, home automation, networking) are focused on Nigeria, but software development, data analysis, and AI workspace projects are delivered remotely, so you can work with us from anywhere.",
       },
       {
         q: "What industries have you worked in?",
-        a: "Logistics and verification, fintech, agriculture, education, hospitality, retail, government agencies, and healthcare. Our cross-industry experience means we bring battle-tested patterns from other sectors to every new client.",
+        a: "Our platforms cover verification, education, government services, hospitality, retail, auto dealerships, and property. We also install CCTV and smart systems on site. You can see each product on our Portfolio page.",
       },
       {
         q: "Do you do hardware as well as software?",

@@ -231,7 +231,7 @@ export default function AdoEkitiPage() {
               Recent local work
             </h2>
             <p className="text-gray-400 leading-relaxed mb-8">
-              A surveillance installation for Damzz Beauty Lounge — tidy
+              A recent CCTV installation by our team — tidy
               cabling, clean mounting, and live phone viewing working before we
               left the premises.
             </p>
@@ -260,7 +260,7 @@ export default function AdoEkitiPage() {
                 className="text-sm font-semibold inline-flex items-center gap-1.5"
                 style={{ color: "#D4AF37" }}
               >
-                Read what local clients say{" "}
+                Read client feedback{" "}
                 <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
               </Link>
             </p>

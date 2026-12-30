@@ -58,7 +58,7 @@ export const hasAddress = Boolean(
  * prospect clicks next. Every number here is checkable against /portfolio.
  */
 export const STATS = [
-  { value: 8, suffix: "", label: "Products Shipped" },
+  { value: 8, suffix: "", label: "Products Built" },
   { value: 3, suffix: "", label: "Live Deployments" },
   { value: 7, suffix: "", label: "Sectors Served" },
   { value: 100, suffix: "%", label: "Built In-House" },

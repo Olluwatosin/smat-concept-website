@@ -11,6 +11,7 @@ import TechHeader from "../../components/TechHeader";
 import WhatsAppWidget from "../../components/WhatsAppWidget";
 import Footer from "../../components/Footer";
 import Link from "next/link";
+import { COMPANY } from "@/lib/company";
 
 const fadeUp = {
   initial: { opacity: 0, y: 24 },
@@ -44,13 +45,13 @@ const cctvFeatures = [
 const steps = [
   { num: "01", title: "Home Survey", desc: "Our engineers visit your property to assess wiring, layout, and connectivity — we design around your home, not against it." },
   { num: "02", title: "System Design", desc: "A bespoke automation blueprint is created, covering every device, scene, and control interface in your home." },
-  { num: "03", title: "Installation", desc: "Professional hardware installation with zero damage to walls or finishes. All devices are tested and calibrated." },
+  { num: "03", title: "Installation", desc: "Professional hardware installation with care taken over walls and finishes. All devices are tested and calibrated." },
   { num: "04", title: "App Setup & Training", desc: "Your custom app is configured with scenes, schedules, and alerts. We walk you through every feature until you're confident." },
 ];
 
 const benefits = [
-  { icon: Shield, title: "24/7 Security", desc: "Live camera feeds, motion alerts, and smart lock logs give you constant awareness of who enters your home." },
-  { icon: Zap, title: "Cut Energy Bills", desc: "Smart scheduling and energy monitoring typically reduce electricity costs by 25–35% within the first three months." },
+  { icon: Shield, title: "Round-the-Clock Visibility", desc: "Live camera feeds, motion alerts, and smart lock logs give you constant awareness of who enters your home." },
+  { icon: Zap, title: "Cut Energy Bills", desc: "Smart scheduling and energy monitoring show where power is wasted and switch it off automatically." },
   { icon: Star, title: "Effortless Comfort", desc: "One tap — or one voice command — sets the perfect ambience for any moment in your home." },
 ];
 
@@ -80,7 +81,7 @@ export default function HomeAutomationPage() {
               Transform your house into a smart, secure, energy-efficient home. Control everything — lights, gates, ACs, CCTV cameras — from one app, anywhere in the world.
             </motion.p>
             <motion.div {...fadeUp} transition={{ delay: 0.3, duration: 0.55 }} className="flex flex-wrap justify-center gap-4">
-              <Link href="/contact" className="btn-gold px-7 py-3 rounded-lg font-semibold flex items-center gap-2">
+              <Link href="/contact/?service=home-automation" className="btn-gold px-7 py-3 rounded-lg font-semibold flex items-center gap-2">
                 Get a Quote <ArrowRight size={16} />
               </Link>
               <a href="https://wa.me/2348101235007" target="_blank" rel="noopener noreferrer" className="btn-gold-outline px-7 py-3 rounded-lg font-semibold flex items-center gap-2">
@@ -173,9 +174,9 @@ export default function HomeAutomationPage() {
                 <p className="text-gray-400 text-sm">Packages start from 2-camera basic setups. Custom quotes in 24 hours.</p>
               </div>
               <div className="flex gap-3 flex-shrink-0">
-                <a href="/contact" className="btn-gold px-5 py-2.5 rounded-lg font-semibold text-sm flex items-center gap-2">
+                <Link href="/contact/?service=home-automation" className="btn-gold px-5 py-2.5 rounded-lg font-semibold text-sm flex items-center gap-2">
                   Get a Quote <ArrowRight size={14} />
-                </a>
+                </Link>
                 <a href="https://wa.me/2348101235007" target="_blank" rel="noopener noreferrer" className="btn-gold-outline px-5 py-2.5 rounded-lg font-semibold text-sm flex items-center gap-2">
                   <Smartphone size={14} /> WhatsApp
                 </a>
@@ -236,7 +237,7 @@ export default function HomeAutomationPage() {
             Book a free home assessment today and we'll put together a custom smart home package with transparent pricing.
           </motion.p>
           <motion.div {...fadeUp} transition={{ delay: 0.2 }} className="flex flex-wrap justify-center gap-4">
-            <Link href="/contact" className="btn-gold px-8 py-3 rounded-lg font-semibold flex items-center gap-2">
+            <Link href="/contact/?service=home-automation" className="btn-gold px-8 py-3 rounded-lg font-semibold flex items-center gap-2">
               Get a Quote <ArrowRight size={16} />
             </Link>
             <a href="https://wa.me/2348101235007" target="_blank" rel="noopener noreferrer" className="btn-gold-outline px-8 py-3 rounded-lg font-semibold flex items-center gap-2">
@@ -244,7 +245,7 @@ export default function HomeAutomationPage() {
             </a>
           </motion.div>
           <motion.p {...fadeUp} transition={{ delay: 0.3 }} className="mt-6 text-sm text-gray-500">
-            Or email us at <span style={{ color: "#D4AF37" }}>hello@smatconcept.com.ng</span>
+            Or email us at <a href={`mailto:${COMPANY.email}`} className="underline" style={{ color: "#D4AF37" }}>{COMPANY.email}</a>
           </motion.p>
         </section>
         </main>

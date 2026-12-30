@@ -7,6 +7,7 @@ import TechHeader from "../../components/TechHeader";
 import WhatsAppWidget from "../../components/WhatsAppWidget";
 import Footer from "../../components/Footer";
 import Link from "next/link";
+import { COMPANY } from "@/lib/company";
 
 const fadeUp = {
   initial: { opacity: 0, y: 24 },
@@ -35,7 +36,7 @@ const steps = [
 
 const benefits = [
   { icon: Zap, title: "Operational Intelligence", desc: "Live sensor data transforms guesswork into precise, data-driven decisions across your entire operation." },
-  { icon: TrendingUp, title: "Predictive Maintenance", desc: "Detect equipment anomalies before failures occur — reducing unplanned downtime by up to 50%." },
+  { icon: TrendingUp, title: "Predictive Maintenance", desc: "Detect equipment anomalies early, so maintenance happens before a breakdown." },
   { icon: Link2, title: "Seamless Integration", desc: "Our IoT systems connect to your existing ERP, SCADA, or business intelligence platforms without disruption." },
 ];
 
@@ -65,7 +66,7 @@ export default function IoTPage() {
               We design and deploy custom IoT systems — from edge sensors to cloud dashboards — that give your operations real-time intelligence and automated control.
             </motion.p>
             <motion.div {...fadeUp} transition={{ delay: 0.3, duration: 0.55 }} className="flex flex-wrap justify-center gap-4">
-              <Link href="/contact" className="btn-gold px-7 py-3 rounded-lg font-semibold flex items-center gap-2">
+              <Link href="/contact/?service=iot" className="btn-gold px-7 py-3 rounded-lg font-semibold flex items-center gap-2">
                 Get a Quote <ArrowRight size={16} />
               </Link>
               <a href="https://wa.me/2348101235007" target="_blank" rel="noopener noreferrer" className="btn-gold-outline px-7 py-3 rounded-lg font-semibold flex items-center gap-2">
@@ -83,7 +84,7 @@ export default function IoTPage() {
               SMAT Concept builds bespoke Internet of Things solutions from the ground up — custom hardware prototyping, sensor network design, edge computing, and full cloud integration. Whether you're instrumenting a factory floor, a distribution warehouse, a smart building, or a remote field asset, we create the connected system that gives you real-time visibility and control.
             </motion.p>
             <motion.p {...fadeUp} transition={{ delay: 0.2 }}>
-              Our IoT solutions serve manufacturers, utilities, logistics companies, healthcare facilities, and smart city initiatives across Nigeria and West Africa. We work with proven platforms — Arduino, ESP32, Raspberry Pi, STM32 — and enterprise cloud environments including AWS IoT, Azure IoT Hub, and Google Cloud IoT, ensuring your investment scales as your needs evolve.
+              Our IoT solutions are designed for manufacturers, utilities, logistics companies, healthcare facilities, and smart city initiatives across Nigeria and West Africa. We work with proven platforms — Arduino, ESP32, Raspberry Pi, STM32 — and enterprise cloud environments including AWS IoT, Azure IoT Hub, and Google Cloud IoT, ensuring your investment scales as your needs evolve.
             </motion.p>
           </div>
         </section>
@@ -140,7 +141,7 @@ export default function IoTPage() {
             Share your use case with us and we'll design an IoT architecture that fits your environment, budget, and growth roadmap.
           </motion.p>
           <motion.div {...fadeUp} transition={{ delay: 0.2 }} className="flex flex-wrap justify-center gap-4">
-            <Link href="/contact" className="btn-gold px-8 py-3 rounded-lg font-semibold flex items-center gap-2">
+            <Link href="/contact/?service=iot" className="btn-gold px-8 py-3 rounded-lg font-semibold flex items-center gap-2">
               Get a Quote <ArrowRight size={16} />
             </Link>
             <a href="https://wa.me/2348101235007" target="_blank" rel="noopener noreferrer" className="btn-gold-outline px-8 py-3 rounded-lg font-semibold flex items-center gap-2">
@@ -148,7 +149,7 @@ export default function IoTPage() {
             </a>
           </motion.div>
           <motion.p {...fadeUp} transition={{ delay: 0.3 }} className="mt-6 text-sm text-gray-500">
-            Or email us at <span style={{ color: "#D4AF37" }}>hello@smatconcept.com.ng</span>
+            Or email us at <a href={`mailto:${COMPANY.email}`} className="underline" style={{ color: "#D4AF37" }}>{COMPANY.email}</a>
           </motion.p>
         </section>
         </main>
