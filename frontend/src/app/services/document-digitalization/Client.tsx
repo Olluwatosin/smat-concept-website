@@ -7,6 +7,7 @@ import TechHeader from "../../components/TechHeader";
 import WhatsAppWidget from "../../components/WhatsAppWidget";
 import Footer from "../../components/Footer";
 import Link from "next/link";
+import { COMPANY } from "@/lib/company";
 
 const fadeUp = {
   initial: { opacity: 0, y: 24 },
@@ -16,8 +17,8 @@ const fadeUp = {
 };
 
 const features = [
-  "High-volume document scanning (up to 10,000 pages/day)",
-  "OCR text extraction with 99%+ accuracy",
+  "High-volume document scanning",
+  "OCR text extraction with quality checks",
   "Intelligent document classification & tagging",
   "Secure cloud storage with redundant backups",
   "Full-text search across your entire archive",
@@ -65,7 +66,7 @@ export default function DocumentDigitalizationPage() {
               We convert your physical document archives into structured, searchable, cloud-hosted digital assets — ready for instant retrieval and compliance.
             </motion.p>
             <motion.div {...fadeUp} transition={{ delay: 0.3, duration: 0.55 }} className="flex flex-wrap justify-center gap-4">
-              <Link href="/contact" className="btn-gold px-7 py-3 rounded-lg font-semibold flex items-center gap-2">
+              <Link href="/contact/?service=document-digitalization" className="btn-gold px-7 py-3 rounded-lg font-semibold flex items-center gap-2">
                 Get a Quote <ArrowRight size={16} />
               </Link>
               <a href="https://wa.me/2348101235007" target="_blank" rel="noopener noreferrer" className="btn-gold-outline px-7 py-3 rounded-lg font-semibold flex items-center gap-2">
@@ -140,7 +141,7 @@ export default function DocumentDigitalizationPage() {
             Let's assess your archive and give you a clear digitalization roadmap — timeline, cost, and expected ROI included.
           </motion.p>
           <motion.div {...fadeUp} transition={{ delay: 0.2 }} className="flex flex-wrap justify-center gap-4">
-            <Link href="/contact" className="btn-gold px-8 py-3 rounded-lg font-semibold flex items-center gap-2">
+            <Link href="/contact/?service=document-digitalization" className="btn-gold px-8 py-3 rounded-lg font-semibold flex items-center gap-2">
               Get a Quote <ArrowRight size={16} />
             </Link>
             <a href="https://wa.me/2348101235007" target="_blank" rel="noopener noreferrer" className="btn-gold-outline px-8 py-3 rounded-lg font-semibold flex items-center gap-2">
@@ -148,7 +149,7 @@ export default function DocumentDigitalizationPage() {
             </a>
           </motion.div>
           <motion.p {...fadeUp} transition={{ delay: 0.3 }} className="mt-6 text-sm text-gray-500">
-            Or email us at <span style={{ color: "#D4AF37" }}>hello@smatconcept.com.ng</span>
+            Or email us at <a href={`mailto:${COMPANY.email}`} className="underline" style={{ color: "#D4AF37" }}>{COMPANY.email}</a>
           </motion.p>
         </section>
         </main>

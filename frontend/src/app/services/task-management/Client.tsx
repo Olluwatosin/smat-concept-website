@@ -7,6 +7,7 @@ import TechHeader from "../../components/TechHeader";
 import WhatsAppWidget from "../../components/WhatsAppWidget";
 import Footer from "../../components/Footer";
 import Link from "next/link";
+import { COMPANY } from "@/lib/company";
 
 const fadeUp = {
   initial: { opacity: 0, y: 24 },
@@ -34,8 +35,8 @@ const steps = [
 ];
 
 const benefits = [
-  { icon: Zap, title: "30% Faster Delivery", desc: "Teams using structured task systems consistently close projects ahead of schedule with fewer missed deadlines." },
-  { icon: Clock, title: "Save 8+ Hours / Week", desc: "Eliminate status meetings and manual follow-ups — automation handles it so your team stays in flow." },
+  { icon: Zap, title: "Fewer Missed Deadlines", desc: "Clear owners, due dates, and reminders keep work moving without anyone chasing it." },
+  { icon: Clock, title: "Less Time Chasing", desc: "Cut down on status meetings and manual follow-ups — automation handles it so your team stays in flow." },
   { icon: TrendingUp, title: "Full Visibility", desc: "Real-time dashboards give leadership instant insight into team capacity, blockers, and project health." },
 ];
 
@@ -65,7 +66,7 @@ export default function TaskManagementPage() {
               We design and implement custom task management ecosystems — like our work on Veriflow and CivicDesk — that scale with your team's ambition.
             </motion.p>
             <motion.div {...fadeUp} transition={{ delay: 0.3, duration: 0.55 }} className="flex flex-wrap justify-center gap-4">
-              <Link href="/contact" className="btn-gold px-7 py-3 rounded-lg font-semibold flex items-center gap-2">
+              <Link href="/contact/?service=task-management" className="btn-gold px-7 py-3 rounded-lg font-semibold flex items-center gap-2">
                 Get a Quote <ArrowRight size={16} />
               </Link>
               <a href="https://wa.me/2348101235007" target="_blank" rel="noopener noreferrer" className="btn-gold-outline px-7 py-3 rounded-lg font-semibold flex items-center gap-2">
@@ -80,7 +81,7 @@ export default function TaskManagementPage() {
           <motion.h2 {...fadeUp} className="text-3xl font-bold mb-6 text-gold-gradient">What Is This Service?</motion.h2>
           <div className="grid md:grid-cols-2 gap-8 text-gray-300 leading-relaxed">
             <motion.p {...fadeUp} transition={{ delay: 0.1 }}>
-              SMAT Concept's Task Management service goes beyond software setup. We've built industry-leading platforms like **Veriflow** (custom verification systems) and **CivicDesk**. We analyse your organisation's unique workflow to implement a command centre that fits your team like a glove.
+              SMAT Concept's Task Management service goes beyond software setup. We've built platforms like Veriflow (custom verification systems) and CivicDesk. We analyse your organisation's unique workflow to implement a command centre that fits your team like a glove.
             </motion.p>
             <motion.p {...fadeUp} transition={{ delay: 0.2 }}>
               Whether you're a verification company needing streamlined audits or a public sector organization requiring robust data management, our systems eliminate chaos. If your team's work lives in scattered spreadsheets and email threads, this service brings everything into one intelligent command centre.
@@ -140,7 +141,7 @@ export default function TaskManagementPage() {
             Let's build a productivity system your team will actually use. Contact us today for a free consultation.
           </motion.p>
           <motion.div {...fadeUp} transition={{ delay: 0.2 }} className="flex flex-wrap justify-center gap-4">
-            <Link href="/contact" className="btn-gold px-8 py-3 rounded-lg font-semibold flex items-center gap-2">
+            <Link href="/contact/?service=task-management" className="btn-gold px-8 py-3 rounded-lg font-semibold flex items-center gap-2">
               Get a Quote <ArrowRight size={16} />
             </Link>
             <a href="https://wa.me/2348101235007" target="_blank" rel="noopener noreferrer" className="btn-gold-outline px-8 py-3 rounded-lg font-semibold flex items-center gap-2">
@@ -148,7 +149,7 @@ export default function TaskManagementPage() {
             </a>
           </motion.div>
           <motion.p {...fadeUp} transition={{ delay: 0.3 }} className="mt-6 text-sm text-gray-500">
-            Or email us at <span style={{ color: "#D4AF37" }}>hello@smatconcept.com.ng</span>
+            Or email us at <a href={`mailto:${COMPANY.email}`} className="underline" style={{ color: "#D4AF37" }}>{COMPANY.email}</a>
           </motion.p>
         </section>
         </main>

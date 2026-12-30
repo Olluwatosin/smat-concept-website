@@ -51,16 +51,16 @@ const values = [
 const timeline = [
   { year: "2024", title: "SMAT Concept Founded", desc: "Salami Muhydeen.O founded SMAT Concept & Innovative Solutions to bridge the gap between African businesses and world-class technology." },
   { year: "2024", title: "Flagship Platforms Launched", desc: "Developed and deployed RentInDex and digital verification solutions, improving transparency and operational efficiency." },
-  { year: "2025", title: "AI & Data Expansion", desc: "Introduced advanced AI integration and expert data analysis service lines, serving enterprise clients like TheRecord Consults." },
+  { year: "2025", title: "AI & Data Expansion", desc: "Introduced advanced AI integration and expert data analysis service lines, serving clients like TheRecord Consults." },
   { year: "2025", title: "Digital Talent Initiative", desc: "Launched Digital Training and Programming classes to empower the next generation of African tech talent." },
   { year: "2026", title: "Pan-African Vision", desc: "Expanding impact across Africa with scalable, high-performance digital infrastructure and smart systems." },
 ];
 
 const stats = [
-  { icon: Briefcase, value: "Verified", label: "Project Success" },
-  { icon: Users, value: "Premium", label: "Client Partners" },
-  { icon: Clock, value: "24/7", label: "Dedicated Support" },
-  { icon: Map, value: "Global", label: "Standard Delivery" },
+  { icon: Briefcase, value: "8", label: "Products Built" },
+  { icon: Users, value: "7", label: "Sectors Served" },
+  { icon: Clock, value: "30 days", label: "Post-Launch Support" },
+  { icon: Map, value: "Nigeria", label: "Based in Ado Ekiti" },
 ];
 
 export default function AboutPage() {

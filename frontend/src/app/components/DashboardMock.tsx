@@ -21,7 +21,9 @@ const MARK = {
 const INK = {
   primary: "#E5E7EB",
   secondary: "#9CA3AF",
-  muted: "#6B7280",
+  muted: "#9CA3AF",
+  /* MARK.teal is a fill colour; at 9px it needs this lighter step for AA. */
+  teal: "#2DD4BF",
   grid: "rgba(148, 163, 184, 0.09)",
 };
 
@@ -84,7 +86,7 @@ function Kpi({ label, value, delta, accent }: { label: string; value: string; de
           {value}
         </span>
         {delta && (
-          <span className="text-[9px] font-bold" style={{ color: accent }}>
+          <span className="text-[9px] font-bold" style={{ color: accent === MARK.teal ? INK.teal : accent }}>
             {delta}
           </span>
         )}

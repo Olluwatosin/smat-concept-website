@@ -7,6 +7,7 @@ import TechHeader from "../../components/TechHeader";
 import WhatsAppWidget from "../../components/WhatsAppWidget";
 import Footer from "../../components/Footer";
 import Link from "next/link";
+import { COMPANY } from "@/lib/company";
 
 const fadeUp = {
   initial: { opacity: 0, y: 24 },
@@ -29,14 +30,14 @@ const features = [
 const steps = [
   { num: "01", title: "Energy Assessment", desc: "We audit your current consumption, analyse your load profile, and identify the optimal renewable energy configuration for your site." },
   { num: "02", title: "System Design", desc: "Engineered solar array layouts, battery sizing, inverter specifications, and ATS wiring diagrams — all signed off before installation begins." },
-  { num: "03", title: "Installation", desc: "Certified solar engineers install panels, cabling, battery banks, and inverters to IEC and local NEMSA standards." },
+  { num: "03", title: "Installation", desc: "Our engineers install panels, cabling, battery banks, and inverters safely and neatly." },
   { num: "04", title: "Commission & Monitor", desc: "System is tested under full load, your monitoring dashboard is activated, and we schedule the first quarterly maintenance visit." },
 ];
 
 const benefits = [
-  { icon: DollarSign, title: "Cut Energy Costs by 70%+", desc: "Most installations achieve full payback within 3–5 years, then deliver free electricity for 20+ years." },
-  { icon: ShieldCheck, title: "Power Reliability", desc: "Zero-transfer ATS switching and battery backup mean your operations continue even during grid outages." },
-  { icon: Leaf, title: "Sustainable & Clean", desc: "Reduce your carbon footprint significantly while qualifying for green business certifications and incentives." },
+  { icon: DollarSign, title: "Lower Energy Costs", desc: "Use less generator fuel and grid power. We estimate your savings and payback period from your actual load before you commit." },
+  { icon: ShieldCheck, title: "Power Reliability", desc: "Automatic switching and battery backup help your operations continue during grid outages." },
+  { icon: Leaf, title: "Sustainable & Clean", desc: "Reduce your carbon footprint significantly." },
 ];
 
 export default function EnergyPage() {
@@ -65,7 +66,7 @@ export default function EnergyPage() {
               We engineer and install solar, battery, and smart inverter systems that keep your home or business powered — independent of an unreliable grid.
             </motion.p>
             <motion.div {...fadeUp} transition={{ delay: 0.3, duration: 0.55 }} className="flex flex-wrap justify-center gap-4">
-              <Link href="/contact" className="btn-gold px-7 py-3 rounded-lg font-semibold flex items-center gap-2">
+              <Link href="/contact/?service=energy" className="btn-gold px-7 py-3 rounded-lg font-semibold flex items-center gap-2">
                 Get a Quote <ArrowRight size={16} />
               </Link>
               <a href="https://wa.me/2348101235007" target="_blank" rel="noopener noreferrer" className="btn-gold-outline px-7 py-3 rounded-lg font-semibold flex items-center gap-2">
@@ -83,7 +84,7 @@ export default function EnergyPage() {
               SMAT Concept's Energy Solutions team delivers complete renewable energy systems tailored to the Nigerian power reality. From rooftop solar arrays and lithium battery banks to smart inverters and ATS generator handover systems, we engineer every installation for maximum uptime, minimum cost, and long-term reliability. We don't just sell hardware — we design and own the outcome.
             </motion.p>
             <motion.p {...fadeUp} transition={{ delay: 0.2 }}>
-              Our solutions serve residential homes, commercial offices, factory floors, hospitals, schools, and off-grid communities. Whether you want to eliminate diesel generator dependency, reduce DISCO electricity bills, or go fully off-grid, we have the technical expertise and certified partners to deliver it at competitive prices with a clear ROI timeline.
+              Our solutions serve residential homes, commercial offices, factory floors, hospitals, schools, and off-grid communities. Whether you want to eliminate diesel generator dependency, reduce DISCO electricity bills, or go fully off-grid, we have the technical expertise to deliver it at competitive prices with a clear ROI timeline.
             </motion.p>
           </div>
         </section>
@@ -140,7 +141,7 @@ export default function EnergyPage() {
             Get a free energy assessment. We'll calculate your exact system requirements and show you your projected savings and payback timeline.
           </motion.p>
           <motion.div {...fadeUp} transition={{ delay: 0.2 }} className="flex flex-wrap justify-center gap-4">
-            <Link href="/contact" className="btn-gold px-8 py-3 rounded-lg font-semibold flex items-center gap-2">
+            <Link href="/contact/?service=energy" className="btn-gold px-8 py-3 rounded-lg font-semibold flex items-center gap-2">
               Get a Quote <ArrowRight size={16} />
             </Link>
             <a href="https://wa.me/2348101235007" target="_blank" rel="noopener noreferrer" className="btn-gold-outline px-8 py-3 rounded-lg font-semibold flex items-center gap-2">
@@ -148,7 +149,7 @@ export default function EnergyPage() {
             </a>
           </motion.div>
           <motion.p {...fadeUp} transition={{ delay: 0.3 }} className="mt-6 text-sm text-gray-500">
-            Or email us at <span style={{ color: "#D4AF37" }}>hello@smatconcept.com.ng</span>
+            Or email us at <a href={`mailto:${COMPANY.email}`} className="underline" style={{ color: "#D4AF37" }}>{COMPANY.email}</a>
           </motion.p>
         </section>
         </main>

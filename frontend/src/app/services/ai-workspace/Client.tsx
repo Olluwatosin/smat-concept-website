@@ -59,7 +59,7 @@ export default function AIWorkspacePage() {
               Stop working harder. Start working smarter with custom internal tools supercharged by the world's most advanced AI models.
             </motion.p>
             <motion.div {...fadeUp} transition={{ delay: 0.3 }} className="flex flex-wrap justify-center gap-4">
-              <Link href="/contact" className="btn-gold px-8 py-4 rounded-full font-bold flex items-center gap-2">
+              <Link href="/contact/?service=ai-workspace" className="btn-gold px-8 py-4 rounded-full font-bold flex items-center gap-2">
                 Automate My Workspace <ArrowRight size={18} />
               </Link>
             </motion.div>
@@ -137,7 +137,7 @@ export default function AIWorkspacePage() {
                 Schedule a strategy session to explore how custom AI tools can optimize your business. The first consultation is on us.
               </p>
               <div className="flex flex-wrap justify-center gap-4">
-                <Link href="/contact" className="btn-gold px-10 py-4 rounded-full font-bold flex items-center gap-2">
+                <Link href="/contact/?service=ai-workspace" className="btn-gold px-10 py-4 rounded-full font-bold flex items-center gap-2">
                   Start My AI Journey <ArrowRight size={18} />
                 </Link>
               </div>

@@ -7,6 +7,7 @@ import TechHeader from "../../components/TechHeader";
 import WhatsAppWidget from "../../components/WhatsAppWidget";
 import Footer from "../../components/Footer";
 import Link from "next/link";
+import { COMPANY } from "@/lib/company";
 
 const fadeUp = {
   initial: { opacity: 0, y: 24 },
@@ -30,12 +31,12 @@ const steps = [
   { num: "01", title: "Farm Assessment", desc: "On-site survey of your land, crops, water sources, and existing infrastructure to define the optimal system design." },
   { num: "02", title: "Sensor Deployment", desc: "Installation and calibration of IoT sensors — soil probes, weather stations, cameras, and irrigation controllers." },
   { num: "03", title: "Dashboard Setup", desc: "Your live farm dashboard is configured with alerts, automation rules, and analytics tailored to your crops." },
-  { num: "04", title: "Training & Support", desc: "Farm staff and management are trained on the platform with 24/7 remote support and scheduled reviews." },
+  { num: "04", title: "Training & Support", desc: "Farm staff and management are trained on the platform with remote support and scheduled reviews." },
 ];
 
 const benefits = [
-  { icon: TrendingUp, title: "Up to 40% Higher Yields", desc: "Precision irrigation and crop health alerts ensure optimal growing conditions that translate directly to output." },
-  { icon: Droplets, title: "Save 60% Water Usage", desc: "Automated soil-sensing irrigation only waters when and where needed, slashing wastage dramatically." },
+  { icon: TrendingUp, title: "Healthier Crops", desc: "Precision irrigation and crop health alerts help you keep growing conditions right and act before problems spread." },
+  { icon: Droplets, title: "Use Less Water", desc: "Automated soil-sensing irrigation only waters when and where needed." },
   { icon: Cpu, title: "Remote Farm Control", desc: "Manage your entire farm from your phone — whether you're on-site or 500 km away." },
 ];
 
@@ -65,7 +66,7 @@ export default function SmartFarmingPage() {
               We bring precision agriculture to African farms — smart sensors, automated irrigation, and AI crop analysis that turn data into harvests.
             </motion.p>
             <motion.div {...fadeUp} transition={{ delay: 0.3, duration: 0.55 }} className="flex flex-wrap justify-center gap-4">
-              <Link href="/contact" className="btn-gold px-7 py-3 rounded-lg font-semibold flex items-center gap-2">
+              <Link href="/contact/?service=smart-farming" className="btn-gold px-7 py-3 rounded-lg font-semibold flex items-center gap-2">
                 Get a Quote <ArrowRight size={16} />
               </Link>
               <a href="https://wa.me/2348101235007" target="_blank" rel="noopener noreferrer" className="btn-gold-outline px-7 py-3 rounded-lg font-semibold flex items-center gap-2">
@@ -80,7 +81,7 @@ export default function SmartFarmingPage() {
           <motion.h2 {...fadeUp} className="text-3xl font-bold mb-6 text-gold-gradient">What Is This Service?</motion.h2>
           <div className="grid md:grid-cols-2 gap-8 text-gray-300 leading-relaxed">
             <motion.p {...fadeUp} transition={{ delay: 0.1 }}>
-              Smart Farming by SMAT Concept integrates IoT sensors, cloud analytics, and AI-driven decision tools into a unified platform that gives farmers unprecedented visibility and control. From smallholder plots to large commercial operations, we deploy technology that reduces waste, boosts yields, and cuts labour costs.
+              Smart Farming by SMAT Concept integrates IoT sensors, cloud analytics, and AI-driven decision tools into a unified platform that gives farmers unprecedented visibility and control. From smallholder plots to large commercial operations, we deploy technology designed to reduce waste, protect yields, and save labour.
             </motion.p>
             <motion.p {...fadeUp} transition={{ delay: 0.2 }}>
               Designed for agribusinesses, cooperatives, and large-scale farm estates across Nigeria and West Africa. If you're spending too much on water, losing crops to disease, or making irrigation decisions by gut feel, our smart farming platform gives you data-driven clarity — from the field to your phone screen.
@@ -140,7 +141,7 @@ export default function SmartFarmingPage() {
             Schedule a free farm assessment and see exactly how smart technology can improve your output and reduce your costs.
           </motion.p>
           <motion.div {...fadeUp} transition={{ delay: 0.2 }} className="flex flex-wrap justify-center gap-4">
-            <Link href="/contact" className="btn-gold px-8 py-3 rounded-lg font-semibold flex items-center gap-2">
+            <Link href="/contact/?service=smart-farming" className="btn-gold px-8 py-3 rounded-lg font-semibold flex items-center gap-2">
               Get a Quote <ArrowRight size={16} />
             </Link>
             <a href="https://wa.me/2348101235007" target="_blank" rel="noopener noreferrer" className="btn-gold-outline px-8 py-3 rounded-lg font-semibold flex items-center gap-2">
@@ -148,7 +149,7 @@ export default function SmartFarmingPage() {
             </a>
           </motion.div>
           <motion.p {...fadeUp} transition={{ delay: 0.3 }} className="mt-6 text-sm text-gray-500">
-            Or email us at <span style={{ color: "#D4AF37" }}>hello@smatconcept.com.ng</span>
+            Or email us at <a href={`mailto:${COMPANY.email}`} className="underline" style={{ color: "#D4AF37" }}>{COMPANY.email}</a>
           </motion.p>
         </section>
         </main>

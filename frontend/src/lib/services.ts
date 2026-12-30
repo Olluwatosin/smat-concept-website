@@ -163,12 +163,12 @@ export const SERVICES: Service[] = [
     name: "Networking & Security",
     tagline: "Enterprise-grade protection",
     description:
-      "Network design, installation and hardening — structured cabling, firewalls, VPNs and continuous monitoring.",
+      "Network design, installation and hardening — structured cabling, firewalls, VPNs and ongoing maintenance.",
     icon: Shield,
     features: [
       "Network design & install",
       "Firewall & VPN",
-      "24/7 monitoring",
+      "Monitoring & maintenance",
     ],
     basePrice: 200000,
     onSite: true,

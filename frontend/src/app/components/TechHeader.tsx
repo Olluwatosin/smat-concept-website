@@ -119,6 +119,9 @@ export default function TechHeader() {
   const [scrolled, setScrolled] = useState(false);
   const [progress, setProgress] = useState(0);
 
+  const menuButtonRef = useRef<HTMLButtonElement>(null);
+  const mobileMenuRef = useRef<HTMLDivElement>(null);
+
   const closeMenu = useCallback(() => setOpenMenu(null), []);
 
   // One rAF-throttled listener drives both the header background and the
@@ -150,7 +153,23 @@ export default function TechHeader() {
   useEffect(() => {
     if (!isMenuOpen) return;
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setIsMenuOpen(false);
+      if (e.key === "Escape") {
+        setIsMenuOpen(false);
+        menuButtonRef.current?.focus();
+        return;
+      }
+      if (e.key !== "Tab") return;
+      // Keep Tab cycling between the close button and the sheet's links.
+      const items = [
+        menuButtonRef.current,
+        ...(mobileMenuRef.current?.querySelectorAll<HTMLElement>("a, button") ?? []),
+      ].filter((el): el is HTMLElement => el !== null);
+      const index = items.indexOf(document.activeElement as HTMLElement);
+      const next = e.shiftKey
+        ? index <= 0 ? items.length - 1 : index - 1
+        : (index + 1) % items.length;
+      e.preventDefault();
+      items[next]?.focus();
     };
     const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
@@ -332,6 +351,7 @@ export default function TechHeader() {
 
             {/* Mobile Menu Button */}
             <button
+              ref={menuButtonRef}
               type="button"
               className="lg:hidden p-2 transition-colors"
               style={{ color: "#D4AF37" }}
@@ -369,6 +389,7 @@ export default function TechHeader() {
       {isMenuOpen && (
         <div
           id="mobile-menu"
+          ref={mobileMenuRef}
           /* z-40 sits above page content but below the z-50 header, so the
              close button stays reachable while the sheet covers the page. */
           className="mobile-sheet lg:hidden fixed inset-x-0 bottom-0 top-16 z-40 overflow-y-auto overscroll-contain"

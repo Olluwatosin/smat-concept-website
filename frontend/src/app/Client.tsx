@@ -11,6 +11,7 @@ import {
   Sparkles, Rocket, Brain
 } from "lucide-react";
 import { SERVICES, serviceHref } from "@/lib/services";
+import { TESTIMONIALS } from "@/lib/testimonials";
 import { STATS, COMPANY, whatsappLink } from "@/lib/company";
 import TechHeader from "./components/TechHeader";
 import WhatsAppWidget from "./components/WhatsAppWidget";
@@ -115,7 +116,7 @@ export default function Home() {
             {/* Badge */}
             <div className="section-badge mx-auto mb-8">
               <Sparkles className="w-3.5 h-3.5" aria-hidden="true" />
-              Leading Africa in AI & Data-Driven Solutions
+              AI, Software & Smart Installations
             </div>
 
             {/* Headline */}
@@ -237,7 +238,7 @@ export default function Home() {
                 <span className="text-gold-gradient">Integrated Excellence</span>
               </h2>
               <p className="text-gray-400 mt-4 text-lg leading-relaxed">
-                Eleven specialist divisions. One integrated team. Proven real-world results.
+                Eleven specialist divisions. One integrated team.
               </p>
             </motion.div>
 
@@ -399,7 +400,7 @@ export default function Home() {
                 {" "}<span className="block text-gold-gradient mt-1">In Weeks, Not Months</span>
               </h2>
               <p className="text-gray-400 max-w-xl mx-auto">
-                We've refined our delivery process over dozens of projects. You know exactly where things stand at every step.
+                A clear, four-step process. You know exactly where things stand at every step.
               </p>
             </motion.div>
 
@@ -438,9 +439,9 @@ export default function Home() {
                   {" "}<span className="block text-gold-gradient mt-1">We Build Futures.</span>
                 </h2>
                 <p className="text-gray-400 leading-relaxed mb-8">
-                  Founded on the belief that Africa deserves world-class technology, SMAT Concept
-                  has been at the forefront of digital transformation across industries. Every project
-                  is a commitment to excellence, innovation, and real measurable impact.
+                  Founded in 2024 on the belief that Africa deserves world-class technology, SMAT Concept
+                  builds software and installs smart systems for the way Nigerian businesses
+                  actually work.
                 </p>
                 <div className="space-y-5">
                   {[
@@ -472,7 +473,7 @@ export default function Home() {
                 className="grid grid-cols-2 gap-4"
               >
                 {[
-                  { icon: Award, value: "8", label: "Products Shipped", delay: 0 },
+                  { icon: Award, value: "8", label: "Products Built", delay: 0 },
                   { icon: Users, value: "7", label: "Sectors Served", delay: 0.08 },
                   { icon: TrendingUp, value: "3", label: "Live Deployments", delay: 0.16 },
                   { icon: Star, value: "100%", label: "Built In-House", delay: 0.24 },
@@ -542,7 +543,7 @@ export default function Home() {
                 >
                   <div className="relative z-10 mb-4">
                     <h3 className="text-lg font-bold text-white">Live Operational Dashboards</h3>
-                    <p className="text-sm text-gray-400 mt-1">The same real-time analytics we ship to logistics and verification partners</p>
+                    <p className="text-sm text-gray-400 mt-1">An illustration of the reporting views we design and build</p>
                   </div>
                   <div className="relative px-2 sm:px-6 translate-y-2 group-hover:translate-y-0 transition-transform duration-700">
                     <DashboardMock />
@@ -654,78 +655,42 @@ export default function Home() {
           <div className="absolute inset-0 dot-grid opacity-10" />
           <div className="max-w-7xl mx-auto px-6 relative z-10">
             <motion.div {...fadeUp} className="text-center mb-14">
-              <div className="section-badge mx-auto mb-5">Verified Trust</div>
+              <div className="section-badge mx-auto mb-5">Client Feedback</div>
               <h2 className="font-display text-4xl md:text-5xl font-black text-white">
                 Real Impact for
-                {" "}<span className="block text-gold-gradient mt-1">Real Businesses</span>
+                {" "}<span className="block text-gold-gradient mt-1">a Real Business</span>
               </h2>
             </motion.div>
 
-            <div className="grid md:grid-cols-3 gap-6">
-              {[
-                {
-                  text: "SMAT Concept transformed our workflow from a manual process into a centralised digital workspace. The custom dashboard introduced real-time case tracking, operational analytics, and improved accountability across the board.",
-                  author: "Management Team",
-                  role: "Operations Division · Veriflow",
-                  company: "TheRecord Consults",
-                  initials: "TC",
-                },
-                {
-                  text: "Before SMAT, our car records lived in notebooks and WhatsApp chats. Now every vehicle, document, and buyer sits in one place — we can see what is selling, what is sitting too long, and share a clean car profile to any serious buyer in seconds.",
-                  author: "Management",
-                  role: "DealerOS",
-                  company: "Folat Autos",
-                  initials: "FA",
-                },
-                {
-                  text: "The SMAT team handled our camera installation neatly and professionally — tidy cabling, clean mounting, and before they left we were watching every corner of the lounge live from a phone. Real peace of mind.",
-                  author: "Management",
-                  role: "CCTV & Surveillance",
-                  company: "Damzz Beauty Lounge",
-                  initials: "DB",
-                },
-              ].map((t, i) => (
-                <motion.div
-                  key={i}
-                  initial={{ opacity: 0, scale: 0.96 }}
-                  whileInView={{ opacity: 1, scale: 1 }}
-                  viewport={{ once: true }}
-                  transition={{ delay: i * 0.1, duration: 0.5 }}
-                  className="glass-card rounded-2xl p-7 flex flex-col justify-between border border-white/[0.04] card-border-light"
-                  style={{ background: "rgba(15,22,41,0.55)" }}
+            {/* Only quotes a named client has approved belong here. */}
+            <motion.figure
+              {...fadeUp}
+              className="card-border-light glass-card rounded-2xl p-7 sm:p-10 max-w-3xl mx-auto"
+              style={{ background: "rgba(15,22,41,0.55)" }}
+            >
+              <blockquote className="text-gray-200 leading-relaxed text-lg mb-8">
+                &ldquo;{TESTIMONIALS[0].short}&rdquo;
+              </blockquote>
+              <figcaption className="flex flex-wrap items-center justify-between gap-4 pt-5 border-t border-white/[0.06]">
+                <div>
+                  <p className="font-bold text-white">{TESTIMONIALS[0].company}</p>
+                  <p className="text-sm text-gray-400">
+                    {TESTIMONIALS[0].author} · {TESTIMONIALS[0].role}
+                  </p>
+                </div>
+                <Link
+                  href="/portfolio/veriflow/"
+                  className="inline-flex items-center gap-2 text-sm font-bold"
+                  style={{ color: "#D4AF37" }}
                 >
-                  <div>
-                    <div className="flex gap-1 mb-5">
-                      {[...Array(5)].map((_, j) => (
-                        <Star key={j} className="w-3.5 h-3.5 fill-current" style={{ color: "#D4AF37" }} />
-                      ))}
-                    </div>
-                    <p className="text-gray-300 leading-relaxed text-sm mb-6">&ldquo;{t.text}&rdquo;</p>
-                  </div>
-                  <div className="flex items-center justify-between pt-5 border-t border-white/[0.06]">
-                    <div className="flex items-center gap-3">
-                      <div
-                        className="w-9 h-9 rounded-full flex items-center justify-center text-xs font-black flex-shrink-0"
-                        style={{ background: "rgba(212,175,55,0.15)", color: "#D4AF37" }}
-                      >
-                        {t.initials}
-                      </div>
-                      <div>
-                        <p className="font-bold text-white text-sm">{t.author}</p>
-                        <p className="text-xs text-gray-500">{t.role} · {t.company}</p>
-                      </div>
-                    </div>
-                    <div className="flex items-center gap-1 px-2 py-1 rounded-full bg-green-500/10 border border-green-500/20 text-[10px] font-bold text-green-500 uppercase flex-shrink-0">
-                      <CheckCircle className="w-3 h-3" /> Verified
-                    </div>
-                  </div>
-                </motion.div>
-              ))}
-            </div>
+                  Read the case study <ArrowRight className="w-4 h-4" aria-hidden="true" />
+                </Link>
+              </figcaption>
+            </motion.figure>
 
             <div className="text-center mt-10">
               <Link href="/testimonials/" className="btn-gold-outline inline-flex items-center gap-2 px-7 py-3 rounded-full font-bold">
-                Read All Testimonials <ArrowRight className="w-4 h-4" />
+                Read the Full Testimonial <ArrowRight className="w-4 h-4" />
               </Link>
             </div>
           </div>

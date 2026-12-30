@@ -4,9 +4,9 @@ import { motion } from "framer-motion";
 import MotionProvider from "../components/MotionProvider";
 import { Mail, Phone, Send, Clock, CheckCircle, Star, AlertCircle } from "lucide-react";
 import { COMPANY, whatsappLink } from "@/lib/company";
-import { SERVICES } from "@/lib/services";
+import { SERVICES, getService } from "@/lib/services";
 import { track } from "@/lib/analytics";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import TechHeader from "../components/TechHeader";
 import WhatsAppWidget from "../components/WhatsAppWidget";
 import Footer from "../components/Footer";
@@ -15,6 +15,18 @@ const inputClass =
   "w-full px-4 py-3 rounded-lg text-white placeholder-gray-500 outline-none transition-all duration-200 " +
   "bg-[#0F1629] border border-[rgba(212,175,55,0.2)] " +
   "focus:border-[rgba(212,175,55,0.6)] focus:ring-1 focus:ring-[rgba(212,175,55,0.3)]";
+
+/* Labels for the ids the pricing page passes in ?interest= */
+const INTERESTS: Record<string, string> = {
+  enterprise: "Enterprise Ecosystems",
+  business: "Business Efficiency",
+  security: "Security & Infrastructure",
+};
+const SCALES: Record<string, string> = {
+  small: "small (1–10 users)",
+  medium: "medium (11–50 users)",
+  large: "large (50+ users)",
+};
 
 export default function ContactPage() {
   const [formData, setFormData] = useState({
@@ -29,8 +41,45 @@ export default function ContactPage() {
   const [isSubmitted, setIsSubmitted] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
-  const handleSubmit = async (e: React.FormEvent) => {
+  // Carry over what the visitor already chose on the pricing or service page.
+  // Only known ids are used, so a crafted link cannot put text in the form.
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    const service = getService(params.get("service") ?? "");
+    const scale = SCALES[params.get("scale") ?? ""];
+    const interests = (params.get("interest") ?? "")
+      .split(",")
+      .filter((id) => Object.hasOwn(INTERESTS, id))
+      .map((id) => INTERESTS[id]);
+
+    const lines = [
+      interests.length ? `I'm interested in: ${interests.join(", ")}.` : "",
+      service && scale ? `Project size: ${scale}.` : "",
+    ].filter(Boolean);
+
+    if (!service && !lines.length) return;
+    setFormData((prev) => ({
+      ...prev,
+      service: prev.service || service?.name || "",
+      message: prev.message || (lines.length ? `${lines.join("\n")}\n\n` : ""),
+    }));
+  }, []);
+
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+    const botcheck = new FormData(e.currentTarget).get("botcheck") === "on";
+    const values = {
+      name: formData.name.trim(),
+      email: formData.email.trim(),
+      phone: formData.phone.trim(),
+      service: formData.service,
+      message: formData.message.trim(),
+    };
+    // `required` accepts a string of spaces, so check the trimmed values too.
+    if (!values.name || !values.message) {
+      setError("Please enter your name and a few details about your project.");
+      return;
+    }
     setIsSubmitting(true);
     setError(null);
 
@@ -42,9 +91,11 @@ export default function ContactPage() {
           // Web3Forms access keys are public by design (always shipped to the
           // browser); env var takes precedence, hardcoded key is the fallback.
           access_key: process.env.NEXT_PUBLIC_WEB3FORMS_KEY || "3e2f17ad-db7c-48ca-940b-74da6359fde0",
-          subject: `New Enquiry from ${formData.name} — SMAT Concept`,
-          from_name: formData.name,
-          ...formData,
+          subject: `New Enquiry from ${values.name} — SMAT Concept`,
+          from_name: values.name,
+          ...values,
+          // Honeypot: Web3Forms discards the submission when this is true.
+          botcheck,
         }),
       });
 
@@ -52,7 +103,7 @@ export default function ContactPage() {
 
       if (result.success) {
         track("Contact Form Submitted", {
-          service: formData.service || "unspecified",
+          service: values.service || "unspecified",
         });
         setIsSubmitted(true);
         setFormData({ name: "", email: "", phone: "", service: "", message: "" });
@@ -74,7 +125,7 @@ export default function ContactPage() {
   return (
     <MotionProvider>
       <div
-        className="min-h-screen"
+        className="min-h-screen overflow-x-clip"
         style={{ background: "linear-gradient(160deg, #080B16 0%, #0C0F1E 60%, #080B16 100%)" }}
       >
         <TechHeader />
@@ -117,7 +168,7 @@ export default function ContactPage() {
             </h1>
 
             <p className="text-gray-400 text-lg md:text-xl leading-relaxed">
-              Ready to transform your business with cutting-edge technology?
+              Ready to transform your business with cutting-edge technology?{" "}
               <br className="hidden md:block" />
               Let&apos;s discuss your project and craft the perfect solution.
             </p>
@@ -136,7 +187,7 @@ export default function ContactPage() {
               initial={{ opacity: 0, x: -30 }}
               animate={{ opacity: 1, x: 0 }}
               transition={{ duration: 0.6, delay: 0.1 }}
-              className="glass-card p-8 rounded-2xl"
+              className="glass-card p-6 sm:p-8 rounded-2xl min-w-0"
             >
               <h2 className="text-2xl font-bold text-white mb-2">Send Us a Message</h2>
               <p className="text-gray-500 text-sm mb-8">
@@ -202,6 +253,8 @@ export default function ContactPage() {
                       </span>
                     </div>
                   )}
+                  {/* Spam trap — hidden from people and assistive technology. */}
+                  <input type="checkbox" name="botcheck" className="hidden" tabIndex={-1} autoComplete="off" aria-hidden="true" />
                   {/* Name + Email */}
                   <div className="grid md:grid-cols-2 gap-5">
                     <div>
@@ -212,6 +265,8 @@ export default function ContactPage() {
                         id="contact-name"
                         type="text"
                         name="name"
+                        autoComplete="name"
+                        maxLength={100}
                         required
                         value={formData.name}
                         onChange={(e) => setFormData({ ...formData, name: e.target.value })}
@@ -227,6 +282,8 @@ export default function ContactPage() {
                         id="contact-email"
                         type="email"
                         name="email"
+                        autoComplete="email"
+                        maxLength={254}
                         required
                         value={formData.email}
                         onChange={(e) => setFormData({ ...formData, email: e.target.value })}
@@ -246,6 +303,8 @@ export default function ContactPage() {
                         id="contact-phone"
                         type="tel"
                         name="phone"
+                        autoComplete="tel"
+                        maxLength={30}
                         value={formData.phone}
                         onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
                         className={inputClass}
@@ -290,6 +349,7 @@ export default function ContactPage() {
                     <textarea
                       id="contact-message"
                         name="message"
+                      maxLength={5000}
                       rows={5}
                       required
                       value={formData.message}
@@ -328,10 +388,10 @@ export default function ContactPage() {
               initial={{ opacity: 0, x: 30 }}
               animate={{ opacity: 1, x: 0 }}
               transition={{ duration: 0.6, delay: 0.2 }}
-              className="flex flex-col gap-8"
+              className="flex flex-col gap-8 min-w-0"
             >
               {/* Contact Info Card */}
-              <div className="glass-card p-8 rounded-2xl">
+              <div className="glass-card p-6 sm:p-8 rounded-2xl">
                 <h3 className="text-xl font-bold text-white mb-6">Contact Information</h3>
 
                 <div className="space-y-5">
@@ -346,11 +406,11 @@ export default function ContactPage() {
                     >
                       <Mail className="w-5 h-5" style={{ color: "#D4AF37" }} />
                     </div>
-                    <div>
+                    <div className="min-w-0">
                       <p className="text-xs text-gray-500 uppercase tracking-wide mb-0.5">Email</p>
                       <a
                         href={`mailto:${COMPANY.email}`}
-                        className="text-gray-200 hover:text-[#D4AF37] transition-colors text-sm"
+                        className="text-gray-200 hover:text-[#D4AF37] transition-colors text-sm break-words"
                       >
                         {COMPANY.email}
                       </a>
@@ -461,7 +521,7 @@ export default function ContactPage() {
                     </div>
                     <div>
                       <p className="text-xs text-gray-500 uppercase tracking-wide mb-0.5">Office Hours</p>
-                      <p className="text-gray-200 text-sm">Mon – Sat, 8 am – 6 pm</p>
+                      <p className="text-gray-200 text-sm">{COMPANY.openingHours}</p>
                     </div>
                   </div>
                 </div>
@@ -490,10 +550,10 @@ export default function ContactPage() {
 
                 <ul className="space-y-4 relative">
                   {[
-                    { label: "Verified Excellence", sub: "Proven industry expertise" },
-                    { label: "High-Performance Solutions", sub: "Delivered across sectors" },
-                    { label: "24/7 Support", sub: "Always here when you need us" },
-                    { label: "Expert Local Team", sub: "Deep knowledge, real results" },
+                    { label: "Real Products", sub: "Eight platforms designed and built in-house" },
+                    { label: "Software and Hardware", sub: "One team for the app and the installation" },
+                    { label: "30-Day Support", sub: "Included after every launch" },
+                    { label: "Local Team", sub: "Based in Ado Ekiti, working nationwide" },
                   ].map((item) => (
                     <li key={item.label} className="flex items-start gap-3">
                       <Star

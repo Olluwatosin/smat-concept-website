@@ -40,8 +40,8 @@ const courses = [
 
 const benefits = [
   { icon: Sparkles, title: "Practical Learning", desc: "No boring theory. We build real-world projects that solve actual business problems from week one." },
-  { icon: Award, title: "Industry Certification", desc: "Earn a certificate backed by SMAT Concept, validating your technical proficiency and project experience." },
-  { icon: Briefcase, title: "Career Placement", desc: "Top-performing students get referred to our network of partners or internship opportunities at SMAT." },
+  { icon: Award, title: "Certificate of Completion", desc: "Finish the programme and receive a SMAT Concept certificate alongside a portfolio of real projects." },
+  { icon: Briefcase, title: "Career Support", desc: "Top-performing students get referred to our network of partners or internship opportunities at SMAT." },
 ];
 
 export default function DigitalTrainingPage() {
@@ -71,7 +71,7 @@ export default function DigitalTrainingPage() {
               We bridge the gap between education and industry. Learn the tech skills that are actually in demand, taught by experts who build these systems every day.
             </motion.p>
             <motion.div {...fadeUp} transition={{ delay: 0.3 }} className="flex flex-wrap justify-center gap-4">
-              <Link href="/contact" className="btn-gold px-8 py-4 rounded-full font-bold flex items-center gap-2">
+              <Link href="/contact/?service=digital-training" className="btn-gold px-8 py-4 rounded-full font-bold flex items-center gap-2">
                 Join Next Cohort <ArrowRight size={18} />
               </Link>
             </motion.div>
@@ -150,7 +150,7 @@ export default function DigitalTrainingPage() {
                 Applications for our next intensive cohort are now open. Secure your spot and start building your future today.
               </p>
               <div className="flex flex-wrap justify-center gap-4">
-                <Link href="/contact" className="btn-gold px-10 py-4 rounded-full font-bold flex items-center gap-2">
+                <Link href="/contact/?service=digital-training" className="btn-gold px-10 py-4 rounded-full font-bold flex items-center gap-2">
                   Apply for Training <ArrowRight size={18} />
                 </Link>
               </div>

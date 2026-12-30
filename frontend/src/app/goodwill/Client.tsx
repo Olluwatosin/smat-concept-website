@@ -182,7 +182,7 @@ export default function GoodwillPage() {
               >
                 <p
                   className="text-xs font-bold uppercase tracking-widest mb-6"
-                  style={{ color: "rgba(212,175,55,0.6)" }}
+                  style={{ color: "rgba(212,175,55,0.8)" }}
                 >
                   Our Goodwill Mission
                 </p>
@@ -296,7 +296,7 @@ export default function GoodwillPage() {
             >
               <p
                 className="text-xs font-bold uppercase tracking-widest mb-4"
-                style={{ color: "rgba(212,175,55,0.6)" }}
+                style={{ color: "rgba(212,175,55,0.8)" }}
               >
                 What We Do
               </p>
@@ -362,7 +362,7 @@ export default function GoodwillPage() {
             >
               <p
                 className="text-xs font-bold uppercase tracking-widest mb-4"
-                style={{ color: "rgba(212,175,55,0.6)" }}
+                style={{ color: "rgba(212,175,55,0.8)" }}
               >
                 Measured Impact
               </p>
@@ -425,7 +425,7 @@ export default function GoodwillPage() {
             >
               <p
                 className="text-xs font-bold uppercase tracking-widest mb-4"
-                style={{ color: "rgba(212,175,55,0.6)" }}
+                style={{ color: "rgba(212,175,55,0.8)" }}
               >
                 A Personal Message
               </p>
@@ -524,7 +524,7 @@ export default function GoodwillPage() {
             >
               <p
                 className="text-xs font-bold uppercase tracking-widest mb-4"
-                style={{ color: "rgba(212,175,55,0.6)" }}
+                style={{ color: "rgba(212,175,55,0.8)" }}
               >
                 Join the Movement
               </p>

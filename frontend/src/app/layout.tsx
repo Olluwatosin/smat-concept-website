@@ -81,6 +81,11 @@ export default function RootLayout({
           Skip to main content
         </a>
 
+        {/* Scroll animations ship content at opacity 0; show it if JS is off. */}
+        <noscript>
+          <style>{`[style*="opacity:0"]{opacity:1!important;transform:none!important}`}</style>
+        </noscript>
+
         <JsonLd data={[organizationSchema(), websiteSchema()]} />
 
         {children}
